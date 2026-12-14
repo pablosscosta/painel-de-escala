@@ -41,4 +41,20 @@ describe('App', () => {
       'Trabalhando agora · até 22:00',
     );
   });
+
+  it('catches up with the clock when the page becomes visible again', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
+    render(<App schedule={validateSchedule(example)} />);
+
+    // The tab was frozen in the background: time moved on, but no timer fired.
+    vi.setSystemTime(new Date('2026-12-14T13:20:00Z'));
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+      'Trabalhando agora · até 22:00',
+    );
+  });
 });

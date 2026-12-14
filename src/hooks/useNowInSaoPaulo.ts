@@ -9,11 +9,20 @@ export function useNowInSaoPaulo(): LocalMoment {
   const [now, setNow] = useState(() => nowInSaoPaulo(new Date()));
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const refresh = () => {
       setNow(nowInSaoPaulo(new Date()));
-    }, REFRESH_MS);
+    };
+    // Phones freeze timers in background tabs; catch up as soon as the page is visible again.
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') {
+        refresh();
+      }
+    };
+    const timer = setInterval(refresh, REFRESH_MS);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
     return () => {
       clearInterval(timer);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
     };
   }, []);
 

@@ -22,11 +22,11 @@ describe('TodayCard', () => {
   it('shows the shift going on, its progress and the break', () => {
     renderAt('2026-12-14', '12:30');
 
-    expect(screen.getByText('Hoje, Segunda, 14/12')).toBeInTheDocument();
+    expect(screen.getByText('Hoje · Segunda, 14/12')).toBeInTheDocument();
     expect(status()).toHaveTextContent('Trabalhando agora · até 22:00');
     expect(screen.getByRole('progressbar', { name: 'Andamento do turno' })).toHaveAttribute(
       'aria-valuetext',
-      '2h30 de 12h',
+      'Passaram 2h30 das 12h do turno',
     );
     expect(screen.getByText('Intervalo 15:00–16:00')).toBeInTheDocument();
   });
@@ -50,6 +50,20 @@ describe('TodayCard', () => {
     renderAt('2026-12-14', '08:00');
 
     expect(screen.getByText('Hoje, 10:00–22:00')).toBeInTheDocument();
+  });
+
+  it('shows a plain day off and the next shift', () => {
+    renderAt('2026-12-15', '11:00');
+
+    expect(screen.getByText('Folga hoje')).toBeInTheDocument();
+    expect(screen.getByText('Amanhã, 10:00–22:00')).toBeInTheDocument();
+    expect(screen.queryByText(/Feriado/)).not.toBeInTheDocument();
+  });
+
+  it('warns when the next shift falls on a holiday', () => {
+    renderAt('2026-12-31', '11:00');
+
+    expect(screen.getByText('Amanhã, 10:00–22:00 · Feriado: Confraternização')).toBeInTheDocument();
   });
 
   it('says it is a day off and names the holiday in text', () => {

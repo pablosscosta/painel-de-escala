@@ -22,7 +22,7 @@ export function scheduleStatus(schedule: Schedule, now: LocalMoment): ScheduleSt
   const nowMinutes = minutesOfDay(now.time);
   const today = schedule.days.find((day) => day.date === now.date);
   const todayShift = today?.shift == null ? undefined : schedule.shifts[today.shift];
-  const holiday = schedule.holidays.find((item) => item.date === now.date) ?? null;
+  const holiday = holidayOn(schedule, now.date);
 
   if (todayShift && isWithin(nowMinutes, todayShift.start, todayShift.end)) {
     const current = { date: now.date, shift: todayShift };
@@ -43,6 +43,10 @@ export function scheduleStatus(schedule: Schedule, now: LocalMoment): ScheduleSt
     holiday,
     next,
   };
+}
+
+export function holidayOn(schedule: Schedule, date: IsoDate): Holiday | null {
+  return schedule.holidays.find((holiday) => holiday.date === date) ?? null;
 }
 
 function isWithin(minutes: number, start: string, end: string): boolean {

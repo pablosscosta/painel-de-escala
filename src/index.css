@@ -105,6 +105,8 @@ body {
   overflow: hidden;
   border-radius: 999px;
   background: rgb(255 255 255 / 25%);
+  /* The track alone is below 3:1 on the card; the outline gives its edge enough contrast. */
+  outline: 1px solid rgb(255 255 255 / 80%);
 }
 
 .progress__fill {
