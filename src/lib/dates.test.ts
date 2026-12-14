@@ -2,10 +2,12 @@ import {
   addDays,
   datesBetween,
   formatDateBr,
+  formatWeekdayDate,
   isClockTime,
   isIsoDate,
   minutesOfDay,
   mondayOf,
+  relativeDay,
 } from './dates';
 
 describe('isIsoDate', () => {
@@ -61,5 +63,30 @@ describe('date arithmetic', () => {
 
   it('formats a date the Brazilian way', () => {
     expect(formatDateBr('2027-01-10')).toBe('10/01/2027');
+  });
+});
+
+describe('formatWeekdayDate', () => {
+  it.each([
+    ['2026-12-14', 'Segunda, 14/12'],
+    ['2026-12-17', 'Quinta, 17/12'],
+    ['2026-12-20', 'Domingo, 20/12'],
+    ['2027-01-02', 'Sábado, 02/01'],
+  ])('%s → %s', (date, label) => {
+    expect(formatWeekdayDate(date)).toBe(label);
+  });
+});
+
+describe('relativeDay', () => {
+  it.each([
+    ['2026-12-14', 'Hoje'],
+    ['2026-12-15', 'Amanhã'],
+    ['2026-12-17', 'Quinta, 17/12'],
+  ])('from 14/12, %s is %s', (date, label) => {
+    expect(relativeDay(date, '2026-12-14')).toBe(label);
+  });
+
+  it('crosses the new year', () => {
+    expect(relativeDay('2027-01-01', '2026-12-31')).toBe('Amanhã');
   });
 });
