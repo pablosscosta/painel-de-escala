@@ -1,4 +1,5 @@
 import TodayCard from './components/TodayCard';
+import WeekView from './components/WeekView';
 import { useNowInSaoPaulo } from './hooks/useNowInSaoPaulo';
 import { formatDateBr } from './lib/dates';
 import type { ValidationResult } from './lib/validateSchedule';
@@ -21,6 +22,7 @@ export default function App({ schedule }: AppProps) {
             {formatDateBr(schedule.schedule.period.end)}
           </p>
           <TodayCard schedule={schedule.schedule} now={now} />
+          <WeekView schedule={schedule.schedule} now={now} />
         </>
       ) : (
         <p className="app__error" role="alert">
