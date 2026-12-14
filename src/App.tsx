@@ -9,7 +9,6 @@ export default function App({ schedule }: AppProps) {
   return (
     <main className="app">
       <h1 className="app__title">Painel de Escala</h1>
-      <p className="app__lead">Seu horário de trabalho, claro.</p>
       {schedule.ok ? (
         <p className="app__period">
           Escala de {schedule.schedule.employee.firstName}:{' '}

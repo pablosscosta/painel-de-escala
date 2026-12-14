@@ -1,6 +1,6 @@
 # Painel de Escala
 
-Seu horário de trabalho, claro: o turno de agora, a semana e o mês, sem procurar na planilha.
+Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 [![CI](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml/badge.svg)](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
