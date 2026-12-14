@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import example from '@escala';
 import App from './App';
 import { validateSchedule } from './lib/validateSchedule';
@@ -24,5 +24,21 @@ describe('App', () => {
       'Não consegui carregar a escala. Tente atualizar a página.',
     );
     expect(screen.queryByText(/days:/)).not.toBeInTheDocument();
+  });
+
+  it('shows the Today card on the Brasília clock and keeps it up to date', () => {
+    vi.useFakeTimers();
+    // 09:59 in Brasília, one minute before the shift.
+    vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
+
+    render(<App schedule={validateSchedule(example)} />);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Próximo turno');
+
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
+      'Trabalhando agora · até 22:00',
+    );
   });
 });
