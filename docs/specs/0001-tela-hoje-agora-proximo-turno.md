@@ -1,6 +1,6 @@
 # Spec 0001: tela Hoje, destaque "agora / próximo turno"
 
-- **Status:** aprovada
+- **Status:** implementada
 - **Item do roadmap:** 2. Destaque "agora / próximo turno" (tela Hoje)
 
 ## Objetivo

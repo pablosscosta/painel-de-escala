@@ -8,7 +8,7 @@
   - Validação: todo dia do período uma vez, todo código existe, intervalo dentro do turno, turno dentro do horário da loja.
   - Dado inválido mostra mensagem clara, nunca tela quebrada.
   - Testes conferem os totais semanais do exemplo.
-- [ ] **2. Destaque "agora / próximo turno"** (tela Hoje)
+- [x] **2. Destaque "agora / próximo turno"** (tela Hoje)
   - Em turno: "Trabalhando agora · até 20:00", com barra de progresso e intervalo marcado.
   - No intervalo (12:00–13:00): "Em intervalo · volta às 13:00".
   - Depois do turno, em folga ou feriado: próximo turno com data relativa ("Amanhã", "Quinta, 17/12").
