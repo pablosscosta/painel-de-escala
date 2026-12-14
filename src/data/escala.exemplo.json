@@ -6,6 +6,10 @@
     "start": "2026-12-14",
     "end": "2027-01-10"
   },
+  "storeHours": {
+    "open": "08:00",
+    "close": "22:00"
+  },
   "shifts": {
     "T1": {
       "label": "Tarde (fechamento)",

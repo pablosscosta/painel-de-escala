@@ -2,10 +2,10 @@
 
 ## v1: validação da visualização (uma funcionária, dados fixos)
 
-- [ ] **1. Dados da escala em JSON validado**
+- [x] **1. Dados da escala em JSON validado**
   - Turnos por código, feriados e um registro por dia de 14/12/2026 a 10/01/2027.
   - Escala real fora do git; exemplo fictício no repositório, usado nos testes.
-  - Validação: todo dia do período uma vez, todo código existe, intervalo dentro do turno.
+  - Validação: todo dia do período uma vez, todo código existe, intervalo dentro do turno, turno dentro do horário da loja.
   - Dado inválido mostra mensagem clara, nunca tela quebrada.
   - Testes conferem os totais semanais do exemplo.
 - [ ] **2. Destaque "agora / próximo turno"** (tela Hoje)

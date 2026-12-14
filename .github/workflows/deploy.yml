@@ -41,6 +41,8 @@ jobs:
             exit 1
           fi
           printf '%s' "$ESCALA_JSON" > src/data/escala.json
+      # Same rules as the site: an invalid schedule stops the deploy here.
+      - run: npm run validate:escala
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

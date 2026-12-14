@@ -1,6 +1,6 @@
 # Painel de Escala
 
-Seu horário de trabalho, claro: o turno de agora, a semana e o mês, sem procurar na planilha.
+Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 [![CI](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml/badge.svg)](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
@@ -56,13 +56,19 @@ npm run dev
 
 Abra http://localhost:5173/painel-de-escala/.
 
+Para conferir uma escala real antes de publicar (o deploy roda a mesma checagem e para se ela falhar):
+
+```bash
+npm run validate:escala
+```
+
 ## Testes
 
 ```bash
 npm run test:coverage
 ```
 
-Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Por enquanto cobrem a renderização da tela inicial; a lógica de escala e data entra com as funcionalidades da v1. O CI roda lint, formatação, testes com cobertura e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
+Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cobrem cada regra de validação da escala, os totais de horas por semana do exemplo e a mensagem de erro da tela inicial. O CI roda lint, formatação, testes com cobertura, a validação do exemplo e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
 
 ## Decisões e aprendizados
 

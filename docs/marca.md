@@ -2,7 +2,7 @@
 
 ## Posicionamento
 
-Seu horário de trabalho, claro: o turno de agora, a semana e o mês, sem procurar na planilha.
+Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 ## Tom de voz
 

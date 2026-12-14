@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest",
-    "test:coverage": "vitest --run --coverage"
+    "test:coverage": "vitest --run --coverage",
+    "validate:escala": "node scripts/validate-escala.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

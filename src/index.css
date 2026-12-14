@@ -32,3 +32,22 @@ body {
   min-height: 100dvh;
   background: var(--color-paper);
 }
+
+.app {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.app__period {
+  color: var(--color-ink-soft);
+}
+
+.app__error {
+  padding: 1rem;
+  border: 2px solid var(--color-erro);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-erro);
+  font-weight: 600;
+}
