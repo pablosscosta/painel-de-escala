@@ -68,6 +68,32 @@ export function formatShortDate(date: IsoDate): string {
 }
 
 // Fixed in code so the labels do not depend on the device's language.
+const MONTHS = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+// "2026-12-14" → "dezembro 2026"
+export function formatMonthYear(date: IsoDate): string {
+  const parsed = toUtc(date);
+  return `${MONTHS[parsed.getUTCMonth()] ?? ''} ${String(parsed.getUTCFullYear())}`;
+}
+
+// "2026-12-14" → "dez"
+export function shortMonth(date: IsoDate): string {
+  return (MONTHS[toUtc(date).getUTCMonth()] ?? '').slice(0, 3);
+}
+
 const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
 // "2026-12-17" → "Quinta, 17/12"

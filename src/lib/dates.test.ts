@@ -2,6 +2,7 @@ import {
   addDays,
   datesBetween,
   formatDateBr,
+  formatMonthYear,
   formatShortDate,
   formatWeekdayDate,
   isClockTime,
@@ -9,6 +10,7 @@ import {
   minutesOfDay,
   mondayOf,
   relativeDay,
+  shortMonth,
 } from './dates';
 
 describe('isIsoDate', () => {
@@ -84,6 +86,17 @@ describe('formatShortDate', () => {
     ['2027-01-01', '01/01'],
   ])('%s → %s', (date, label) => {
     expect(formatShortDate(date)).toBe(label);
+  });
+});
+
+describe('month labels', () => {
+  it.each([
+    ['2026-12-14', 'dezembro 2026', 'dez'],
+    ['2027-01-01', 'janeiro 2027', 'jan'],
+    ['2027-03-31', 'março 2027', 'mar'],
+  ])('%s → %s, %s', (date, monthYear, short) => {
+    expect(formatMonthYear(date)).toBe(monthYear);
+    expect(shortMonth(date)).toBe(short);
   });
 });
 
