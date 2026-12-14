@@ -61,3 +61,23 @@ export function mondayOf(date: IsoDate): IsoDate {
 export function formatDateBr(date: IsoDate): string {
   return date.split('-').reverse().join('/');
 }
+
+// Fixed in code so the label does not depend on the device's language.
+const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+
+// "2026-12-17" → "Quinta, 17/12". The year is left out: a schedule covers about a month.
+export function formatWeekdayDate(date: IsoDate): string {
+  const weekday = WEEKDAYS[toUtc(date).getUTCDay()] ?? '';
+  return `${weekday}, ${formatDateBr(date).slice(0, 5)}`;
+}
+
+// "Hoje", "Amanhã" or, from the day after tomorrow on, "Quinta, 17/12".
+export function relativeDay(date: IsoDate, today: IsoDate): string {
+  if (date === today) {
+    return 'Hoje';
+  }
+  if (date === addDays(today, 1)) {
+    return 'Amanhã';
+  }
+  return formatWeekdayDate(date);
+}

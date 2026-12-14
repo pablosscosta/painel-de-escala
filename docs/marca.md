@@ -6,14 +6,14 @@ Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 ## Tom de voz
 
-Direto, calmo e acolhedor. Fala com a pessoa ("você"), diz o que importa primeiro e nunca culpa quem usa.
+Direto, calmo e objetivo. Fala com a pessoa ("você"), diz o que importa primeiro e nunca culpa quem usa.
 
-| Situação         | Exemplo                                                                |
-| ---------------- | ---------------------------------------------------------------------- |
-| Botão            | "Ver semana"                                                           |
-| Estado principal | "Trabalhando agora · até 20:00"                                        |
-| Erro             | "Não consegui carregar a escala. Tente atualizar a página."            |
-| Tela vazia       | "A escala terminou em 10/01. Quando sair a próxima, ela aparece aqui." |
+| Situação         | Exemplo                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| Botão            | "Ver semana"                                                |
+| Estado principal | "Trabalhando agora · até 20:00"                             |
+| Erro             | "Não consegui carregar a escala. Tente atualizar a página." |
+| Tela vazia       | "Escala encerrada em 10/01"                                 |
 
 ## Cores
 
@@ -30,7 +30,7 @@ Contraste conferido contra o fundo Papel (texto normal pede 4,5:1).
 | `--color-feriado`  | `#A15C07` | feriado                            | 4,7:1                           |
 | `--color-erro`     | `#B3261E` | erros                              | 6,0:1                           |
 
-Tons de apoio: `--color-turno-tint` `#E3F0F0` (fundo de dia trabalhado), `--color-feriado-tint` `#FBEEDC`, `--color-line` `#E2DED5` (bordas).
+Tons de apoio: `--color-turno-tint` `#E3F0F0` (fundo de dia trabalhado), `--color-feriado-tint` `#FBEEDC`, `--color-line` `#E2DED5` (bordas). A etiqueta de feriado (`--color-feriado` sobre `--color-feriado-tint`) dá 4,5:1: passa AA no limite, então não clarear o tint nem diminuir o texto.
 
 **Regra:** cor nunca é a única informação. Todo dia diz em texto se é trabalho, folga ou feriado.
 

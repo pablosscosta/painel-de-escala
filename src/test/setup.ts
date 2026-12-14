@@ -5,4 +5,5 @@ Element.prototype.scrollIntoView = () => undefined;
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.useRealTimers();
 });
