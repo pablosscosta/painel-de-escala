@@ -1,7 +1,12 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import example from '@escala';
 import App from './App';
 import { validateSchedule } from './lib/validateSchedule';
+
+function todayStatus() {
+  const card = screen.getByRole('region', { name: /^Hoje/ });
+  return within(card).getByRole('heading', { level: 2 });
+}
 
 describe('App', () => {
   it('shows the product name as the main heading', () => {
@@ -32,14 +37,12 @@ describe('App', () => {
     vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
 
     render(<App schedule={validateSchedule(example)} />);
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Próximo turno');
+    expect(todayStatus()).toHaveTextContent('Próximo turno');
 
     act(() => {
       vi.advanceTimersByTime(60_000);
     });
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'Trabalhando agora · até 22:00',
-    );
+    expect(todayStatus()).toHaveTextContent('Trabalhando agora · até 22:00');
   });
 
   it('catches up with the clock when the page becomes visible again', () => {
@@ -53,8 +56,22 @@ describe('App', () => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
 
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'Trabalhando agora · até 22:00',
-    );
+    expect(todayStatus()).toHaveTextContent('Trabalhando agora · até 22:00');
+  });
+
+  it('shows the week view below the Today card', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
+    render(<App schedule={validateSchedule(example)} />);
+
+    expect(
+      screen.getByRole('heading', { name: 'Semana 1 de 4 · 14/12 a 20/12' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows no week view when the schedule is invalid', () => {
+    render(<App schedule={{ ok: false, errors: ['x'] }} />);
+
+    expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
   });
 });

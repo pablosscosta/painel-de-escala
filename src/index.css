@@ -33,6 +33,15 @@ body {
   background: var(--color-paper);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .app {
   max-width: 40rem;
   margin: 0 auto;
@@ -133,4 +142,123 @@ body {
   gap: 0.25rem 1rem;
   margin-top: 0.5rem;
   font-size: 0.875rem;
+}
+
+.week {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+:where(.week) :where(p, h2, ul) {
+  margin: 0;
+}
+
+.week__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.week__title {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.week__arrow {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-turno);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.week__arrow:focus-visible {
+  outline: 3px solid var(--color-turno);
+  outline-offset: 2px;
+}
+
+.week__arrow[aria-disabled='true'] {
+  color: var(--color-ink-soft);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.week__total {
+  margin-top: 0.5rem;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  text-align: center;
+}
+
+.week__days {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.week__day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  padding: 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+
+.week__day--work {
+  background: var(--color-turno-tint);
+}
+
+.week__day--off .week__label {
+  color: var(--color-folga);
+}
+
+.week__day--outside {
+  color: var(--color-ink-soft);
+}
+
+.week__day--today {
+  border-color: var(--color-turno);
+}
+
+.week__date {
+  font-weight: 600;
+}
+
+.week__today {
+  color: var(--color-turno);
+  font-weight: 800;
+}
+
+.week__label {
+  font-weight: 700;
+}
+
+.week__extra {
+  flex-basis: 100%;
+}
+
+.week__holiday {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--color-feriado-tint);
+  color: var(--color-feriado);
+  font-weight: 700;
 }
