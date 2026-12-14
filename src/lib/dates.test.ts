@@ -2,6 +2,7 @@ import {
   addDays,
   datesBetween,
   formatDateBr,
+  formatShortDate,
   formatWeekdayDate,
   isClockTime,
   isIsoDate,
@@ -74,6 +75,15 @@ describe('formatWeekdayDate', () => {
     ['2027-01-02', 'Sábado, 02/01'],
   ])('%s → %s', (date, label) => {
     expect(formatWeekdayDate(date)).toBe(label);
+  });
+});
+
+describe('formatShortDate', () => {
+  it.each([
+    ['2026-12-14', '14/12'],
+    ['2027-01-01', '01/01'],
+  ])('%s → %s', (date, label) => {
+    expect(formatShortDate(date)).toBe(label);
   });
 });
 

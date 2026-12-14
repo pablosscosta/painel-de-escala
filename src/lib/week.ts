@@ -46,3 +46,20 @@ export function weekDays(schedule: Schedule, weekStart: IsoDate): WeekDay[] {
       : { date, kind: 'off', shift: null, holiday };
   });
 }
+
+// "Trabalho · 10:00–22:00", "Folga" or "Fora da escala". Shared by the week and the calendar.
+export function dayLabel(day: WeekDay): string {
+  switch (day.kind) {
+    case 'work':
+      return `Trabalho · ${day.shift.start}–${day.shift.end}`;
+    case 'off':
+      return 'Folga';
+    case 'outside':
+      return 'Fora da escala';
+    default: {
+      // Fails to compile if a new kind of day is not handled above.
+      const unhandled: never = day;
+      return unhandled;
+    }
+  }
+}

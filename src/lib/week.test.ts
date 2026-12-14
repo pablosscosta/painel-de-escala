@@ -1,7 +1,7 @@
 import example from '@escala';
 import type { Schedule } from './schedule';
 import { validateSchedule } from './validateSchedule';
-import { initialWeekIndex, periodWeeks, weekDays } from './week';
+import { dayLabel, initialWeekIndex, periodWeeks, weekDays } from './week';
 
 function exampleSchedule(): Schedule {
   const result = validateSchedule(example);
@@ -98,5 +98,16 @@ describe('weekDays', () => {
 
     expect(week.slice(0, 3).map((day) => day.kind)).toEqual(['outside', 'outside', 'work']);
     expect(week[0]).toMatchObject({ shift: null, holiday: null });
+  });
+});
+
+describe('dayLabel', () => {
+  it('names each kind of day in text', () => {
+    const [work, off] = weekDays(exampleSchedule(), '2026-12-14');
+    const outside = weekDays(exampleSchedule(), '2027-01-11')[0];
+
+    expect(work && dayLabel(work)).toBe('Trabalho · 10:00–22:00');
+    expect(off && dayLabel(off)).toBe('Folga');
+    expect(outside && dayLabel(outside)).toBe('Fora da escala');
   });
 });

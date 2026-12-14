@@ -62,13 +62,18 @@ export function formatDateBr(date: IsoDate): string {
   return date.split('-').reverse().join('/');
 }
 
-// Fixed in code so the label does not depend on the device's language.
+// "2026-12-14" → "14/12". The year is left out: a schedule covers about a month.
+export function formatShortDate(date: IsoDate): string {
+  return formatDateBr(date).slice(0, 5);
+}
+
+// Fixed in code so the labels do not depend on the device's language.
 const WEEKDAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
-// "2026-12-17" → "Quinta, 17/12". The year is left out: a schedule covers about a month.
+// "2026-12-17" → "Quinta, 17/12"
 export function formatWeekdayDate(date: IsoDate): string {
   const weekday = WEEKDAYS[toUtc(date).getUTCDay()] ?? '';
-  return `${weekday}, ${formatDateBr(date).slice(0, 5)}`;
+  return `${weekday}, ${formatShortDate(date)}`;
 }
 
 // "Hoje", "Amanhã" or, from the day after tomorrow on, "Quinta, 17/12".

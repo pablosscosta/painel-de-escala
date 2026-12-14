@@ -1,4 +1,4 @@
-import { formatDateBr, formatWeekdayDate, minutesOfDay, relativeDay } from '../lib/dates';
+import { formatShortDate, formatWeekdayDate, minutesOfDay, relativeDay } from '../lib/dates';
 import { formatHours } from '../lib/hours';
 import type { LocalMoment } from '../lib/now';
 import type { Holiday, IsoDate, Schedule, Shift } from '../lib/schedule';
@@ -61,9 +61,7 @@ function StatusBody({ schedule, status, today }: StatusBodyProps) {
     }
     case 'finished':
       return (
-        <h2 className="today__status">
-          Escala encerrada em {formatDateBr(status.periodEnd).slice(0, 5)}
-        </h2>
+        <h2 className="today__status">Escala encerrada em {formatShortDate(status.periodEnd)}</h2>
       );
     default: {
       // Fails to compile if a new kind of status is not handled above.
