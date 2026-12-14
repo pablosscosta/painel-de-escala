@@ -10,7 +10,7 @@ Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 ## Demonstração
 
-O projeto está na fundação: ainda não há deploy nem telas prontas. Para ver o estado atual, siga [Como rodar localmente](#como-rodar-localmente). Localmente, o app usa uma escala fictícia.
+As telas Hoje, Semana e Mês já funcionam; as abas do celular e a publicação são o próximo item do roadmap. Para ver o estado atual, siga [Como rodar localmente](#como-rodar-localmente). Localmente, o app usa uma escala fictícia.
 
 ## Funcionalidades
 
@@ -68,7 +68,7 @@ npm run validate:escala
 npm run test:coverage
 ```
 
-Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cobrem cada regra de validação da escala, os totais de horas por semana do exemplo e a mensagem de erro da tela inicial. O CI roda lint, formatação, testes com cobertura, a validação do exemplo e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
+Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cobrem cada regra de validação da escala, os totais de horas por semana do exemplo, os estados da tela Hoje em momentos fixos (inclusive outro fuso), a navegação da semana, o calendário com o detalhe do dia e a mensagem de erro. O CI roda lint, formatação, testes com cobertura, a validação do exemplo e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
 
 ## Decisões e aprendizados
 
