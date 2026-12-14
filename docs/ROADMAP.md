@@ -18,7 +18,7 @@
   - 7 dias (seg a dom) com rótulo em texto: trabalho com horário, folga ou feriado.
   - Hoje destacado; setas para navegar entre as 4 semanas.
   - Total de horas trabalhadas da semana.
-- [ ] **4. Visão do período (calendário)**
+- [x] **4. Visão do período (calendário)**
   - Grade de 14/12 a 10/01, atravessando dezembro e janeiro.
   - Cada dia indica trabalho, folga ou feriado com texto, não só cor.
   - Tocar num dia mostra o detalhe: horário, intervalo, horas e feriado.

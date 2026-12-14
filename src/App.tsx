@@ -1,3 +1,4 @@
+import CalendarView from './components/CalendarView';
 import TodayCard from './components/TodayCard';
 import WeekView from './components/WeekView';
 import { useNowInSaoPaulo } from './hooks/useNowInSaoPaulo';
@@ -23,6 +24,7 @@ export default function App({ schedule }: AppProps) {
           </p>
           <TodayCard schedule={schedule.schedule} now={now} />
           <WeekView schedule={schedule.schedule} now={now} />
+          <CalendarView schedule={schedule.schedule} now={now} />
         </>
       ) : (
         <p className="app__error" role="alert">

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { addDays, formatDateBr, formatWeekdayDate } from '../lib/dates';
+import { addDays, formatShortDate, formatWeekdayDate } from '../lib/dates';
 import { formatHours, weeklyTotals } from '../lib/hours';
 import type { LocalMoment } from '../lib/now';
-import type { IsoDate, Schedule } from '../lib/schedule';
-import { initialWeekIndex, periodWeeks, weekDays, type WeekDay } from '../lib/week';
+import type { Schedule } from '../lib/schedule';
+import { dayLabel, initialWeekIndex, periodWeeks, weekDays, type WeekDay } from '../lib/week';
 
 interface WeekViewProps {
   schedule: Schedule;
@@ -36,8 +36,8 @@ export default function WeekView({ schedule, now }: WeekViewProps) {
           ‹
         </button>
         <h2 className="week__title" id="week-title" aria-live="polite">
-          Semana {index + 1} de {weeks.length} · {shortDate(weekStart)} a{' '}
-          {shortDate(addDays(weekStart, 6))}
+          Semana {index + 1} de {weeks.length} · {formatShortDate(weekStart)} a{' '}
+          {formatShortDate(addDays(weekStart, 6))}
         </h2>
         <button
           type="button"
@@ -82,25 +82,4 @@ function DayRow({ day, isToday }: { day: WeekDay; isToday: boolean }) {
       )}
     </li>
   );
-}
-
-function dayLabel(day: WeekDay): string {
-  switch (day.kind) {
-    case 'work':
-      return `Trabalho · ${day.shift.start}–${day.shift.end}`;
-    case 'off':
-      return 'Folga';
-    case 'outside':
-      return 'Fora da escala';
-    default: {
-      // Fails to compile if a new kind of day is not handled above.
-      const unhandled: never = day;
-      return unhandled;
-    }
-  }
-}
-
-// "2026-12-14" → "14/12"
-function shortDate(date: IsoDate): string {
-  return formatDateBr(date).slice(0, 5);
 }
