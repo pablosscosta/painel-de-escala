@@ -16,6 +16,7 @@
 - Formato: horário de funcionamento da loja (`storeHours`, abertura e fechamento), definição dos turnos por código (`M1` com entrada, saída e intervalo), lista de feriados e um registro por dia com o código do turno ou `null` para folga.
 - O feriado é informação a mais sobre o dia, não um tipo de dia: um dia pode ser trabalho e feriado ao mesmo tempo (25/12).
 - A validação é escrita à mão e testada: todo dia do período aparece uma vez, todo código existe, o intervalo fica dentro do turno e o turno fica dentro do horário da loja. Erro de validação mostra uma mensagem clara.
+- A mesma validação roda no deploy (`npm run validate:escala`) antes do build: uma escala real inválida para o deploy em vez de chegar ao site como mensagem de erro.
 
 ## Alternativas
 

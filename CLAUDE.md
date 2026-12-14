@@ -27,6 +27,7 @@ Visão futura: importar a planilha, vários funcionários, gestor que vê e gere
 - `npm run lint` · `npm run format` · `npm run format:check`
 - `npm test` (modo watch) · `npm run test:coverage` (piso de 70%)
 - `npm run build` · `npm run preview`
+- `npm run validate:escala [arquivo]`: valida um JSON de escala com as regras do site (padrão: `src/data/escala.json`)
 
 ## Arquitetura
 
@@ -43,4 +44,4 @@ Visão futura: importar a planilha, vários funcionários, gestor que vê e gere
 
 ## Deploy
 
-GitHub Pages pelo `.github/workflows/deploy.yml` (push na `main` que muda código). O workflow escreve a escala real do secret `ESCALA_JSON` antes do build e falha se ele estiver vazio. Atualizar a escala: `gh secret set ESCALA_JSON < src/data/escala.json` e rodar o deploy.
+GitHub Pages pelo `.github/workflows/deploy.yml` (push na `main` que muda código). O workflow escreve a escala real do secret `ESCALA_JSON` antes do build e falha se ele estiver vazio ou inválido. Atualizar a escala: `npm run validate:escala`, depois `gh secret set ESCALA_JSON < src/data/escala.json` e rodar o deploy.
