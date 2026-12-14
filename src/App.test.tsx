@@ -1,7 +1,9 @@
 import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import example from '@escala';
 import App from './App';
 import { validateSchedule } from './lib/validateSchedule';
+import { setViewportWidth } from './test/matchMedia';
 
 function todayStatus() {
   const card = screen.getByRole('region', { name: /^Hoje/ });
@@ -73,5 +75,127 @@ describe('App', () => {
     render(<App schedule={{ ok: false, errors: ['x'] }} />);
 
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
+  });
+
+  it('shows no tabs when the schedule is invalid, even on a phone', () => {
+    setViewportWidth(360);
+    render(<App schedule={{ ok: false, errors: ['x'] }} />);
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+});
+
+describe('App on a phone', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    // Wednesday 16/12, 09:00 in Brasília.
+    vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
+    setViewportWidth(360);
+  });
+
+  function panel(name: string) {
+    return screen.getByRole('tabpanel', { name });
+  }
+
+  it('opens on the Hoje tab, showing only the Today card', () => {
+    render(<App schedule={validateSchedule(example)} />);
+
+    expect(screen.getByRole('tab', { name: 'Hoje' })).toHaveAttribute('aria-selected', 'true');
+    expect(panel('Hoje')).toContainElement(todayStatus());
+    expect(screen.queryByRole('heading', { name: /^Semana 1 de 4/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /^Dezembro/ })).not.toBeInTheDocument();
+  });
+
+  it('shows one screen at a time when switching tabs', async () => {
+    render(<App schedule={validateSchedule(example)} />);
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
+    expect(panel('Semana')).toBeVisible();
+    expect(screen.queryByRole('region', { name: /^Hoje/ })).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Mês' }));
+    expect(
+      within(panel('Mês')).getByRole('heading', { name: 'Dezembro 2026 a janeiro 2027' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('tabpanel', { name: 'Semana' })).not.toBeInTheDocument();
+  });
+
+  it('keeps the chosen week and day when leaving a tab and coming back', async () => {
+    render(<App schedule={validateSchedule(example)} />);
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Próxima semana' }));
+    await userEvent.click(screen.getByRole('tab', { name: 'Mês' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Sexta, 25\/12/ }));
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
+    expect(screen.getByRole('heading', { name: /^Semana 2 de 4/ })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'Mês' }));
+    expect(screen.getByRole('button', { name: /^Sexta, 25\/12/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  });
+
+  it('starts a newly chosen tab at the top of the page', async () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo');
+    render(<App schedule={validateSchedule(example)} />);
+
+    await userEvent.click(screen.getByRole('tab', { name: 'Mês' }));
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('puts the Hoje panel right after the tabs in the Tab order', async () => {
+    render(<App schedule={validateSchedule(example)} />);
+
+    await userEvent.tab();
+    expect(screen.getByRole('tab', { name: 'Hoje' })).toHaveFocus();
+    await userEvent.tab();
+    expect(panel('Hoje')).toHaveFocus();
+  });
+
+  it('goes from the Semana tab straight to the first control of the week', async () => {
+    render(<App schedule={validateSchedule(example)} />);
+    await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
+
+    await userEvent.tab();
+
+    expect(screen.getByRole('button', { name: 'Semana anterior' })).toHaveFocus();
+  });
+
+  it('drops the tabs and keeps the state when the screen gets wide', async () => {
+    render(<App schedule={validateSchedule(example)} />);
+    await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Próxima semana' }));
+
+    act(() => {
+      setViewportWidth(1280);
+    });
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^Semana 2 de 4/ })).toBeInTheDocument();
+
+    act(() => {
+      setViewportWidth(360);
+    });
+    expect(screen.getByRole('tab', { name: 'Semana' })).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
+describe('App on a computer', () => {
+  it('shows Hoje, Semana and Mês together, in this Tab order, with no tabs', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
+    render(<App schedule={validateSchedule(example)} />);
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tabpanel')).not.toBeInTheDocument();
+    expect(todayStatus()).toBeVisible();
+    expect(screen.getByRole('heading', { name: /^Semana 1 de 4/ })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Dezembro 2026 a janeiro 2027' })).toBeVisible();
+
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Semana anterior' })).toHaveFocus();
   });
 });

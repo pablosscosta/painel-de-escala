@@ -32,6 +32,18 @@ Contraste conferido contra o fundo Papel (texto normal pede 4,5:1).
 
 Tons de apoio: `--color-turno-tint` `#E3F0F0` (fundo de dia trabalhado), `--color-feriado-tint` `#FBEEDC`, `--color-line` `#E2DED5` (bordas). A etiqueta de feriado (`--color-feriado` sobre `--color-feriado-tint`) dá 4,5:1: passa AA no limite, então não clarear o tint nem diminuir o texto.
 
+Barra de abas do celular (sobre `--color-surface`):
+
+| Elemento             | Cores                                      | Contraste |
+| -------------------- | ------------------------------------------ | --------- |
+| Aba não marcada      | `--color-ink-soft` sobre branco            | 6,4:1     |
+| Aba marcada (texto)  | `--color-ink` sobre `--color-turno-tint`   | 12,8:1    |
+| Traço da aba marcada | `--color-turno` sobre branco               | 6,2:1     |
+| Contorno de foco     | `--color-turno` sobre Papel ou branco      | 5,6:1     |
+| Foco dentro da aba   | `--color-turno` sobre `--color-turno-tint` | 5,3:1     |
+
+A seta da semana desativada (`aria-disabled`, opacidade 50%) fica abaixo de 3:1 de propósito: componente inativo é exceção do critério de contraste da WCAG, e o texto do título já diz em qual semana se está.
+
 **Regra:** cor nunca é a única informação. Todo dia diz em texto se é trabalho, folga ou feriado.
 
 ## Tipografia

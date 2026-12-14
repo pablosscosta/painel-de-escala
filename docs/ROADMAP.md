@@ -22,7 +22,7 @@
   - Grade de 14/12 a 10/01, atravessando dezembro e janeiro.
   - Cada dia indica trabalho, folga ou feriado com texto, não só cor.
   - Tocar num dia mostra o detalhe: horário, intervalo, horas e feriado.
-- [ ] **5. Layout responsivo e acessível + deploy**
+- [x] **5. Layout responsivo e acessível + deploy**
   - Celular: abas Hoje, Semana e Mês. Computador: tudo na mesma tela, sem abas.
   - Sem rolagem horizontal em 360 px; contraste AA; navegação por teclado.
   - Publicado no GitHub Pages com `noindex`, usando a escala real do secret `ESCALA_JSON`.

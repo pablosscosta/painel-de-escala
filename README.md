@@ -10,15 +10,16 @@ Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 ## Demonstração
 
-As telas Hoje, Semana e Mês já funcionam; as abas do celular e a publicação são o próximo item do roadmap. Para ver o estado atual, siga [Como rodar localmente](#como-rodar-localmente). Localmente, o app usa uma escala fictícia.
+O site publicado mostra a escala real de uma pessoa, por isso o link não é divulgado ([ADR 0004](docs/adr/0004-hospedagem-github-pages-e-privacidade.md)). Para ver o app com uma escala fictícia, siga [Como rodar localmente](#como-rodar-localmente). No celular, as telas ficam em abas embaixo; no computador, aparecem juntas.
 
 ## Funcionalidades
 
-A v1 está em desenvolvimento. Ela mostra a escala de uma funcionária, a partir de dados fixos:
+A v1 mostra a escala de uma funcionária, a partir de dados fixos:
 
 - **Hoje:** o turno de agora ou o próximo, com o intervalo.
 - **Semana:** os 7 dias com horário, folgas e total de horas.
 - **Mês:** calendário do período, com o detalhe de cada dia.
+- **Celular e computador:** abas Hoje, Semana e Mês no celular; tudo na mesma tela no computador. Funciona só com teclado e tem contraste AA.
 
 Os critérios de aceite de cada item estão no [ROADMAP](docs/ROADMAP.md).
 
@@ -68,7 +69,7 @@ npm run validate:escala
 npm run test:coverage
 ```
 
-Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cobrem cada regra de validação da escala, os totais de horas por semana do exemplo, os estados da tela Hoje em momentos fixos (inclusive outro fuso), a navegação da semana, o calendário com o detalhe do dia e a mensagem de erro. O CI roda lint, formatação, testes com cobertura, a validação do exemplo e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
+Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cobrem cada regra de validação da escala, os totais de horas por semana do exemplo, os estados da tela Hoje em momentos fixos (inclusive outro fuso), a navegação da semana, o calendário com o detalhe do dia, as abas do celular (teclado e estado de cada tela) e a mensagem de erro. O CI roda lint, formatação, testes com cobertura, a validação do exemplo e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
 
 ## Decisões e aprendizados
 
@@ -79,7 +80,7 @@ Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Cob
 
 ## Próximos passos
 
-A v1 tem 5 itens: dados validados, tela Hoje, Semana, Mês e layout responsivo com deploy. Detalhes no [ROADMAP](docs/ROADMAP.md).
+Os 5 itens da v1 estão prontos. Depois dela: importar a planilha, vários funcionários e a visão do gestor (fora da v1 no [ROADMAP](docs/ROADMAP.md)).
 
 ## Licença
 

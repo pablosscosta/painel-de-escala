@@ -1,8 +1,14 @@
+import { useState, type ReactNode } from 'react';
 import CalendarView from './components/CalendarView';
+import TabBar from './components/TabBar';
 import TodayCard from './components/TodayCard';
 import WeekView from './components/WeekView';
+import { useMediaQuery } from './hooks/useMediaQuery';
 import { useNowInSaoPaulo } from './hooks/useNowInSaoPaulo';
 import { formatDateBr } from './lib/dates';
+import type { LocalMoment } from './lib/now';
+import type { Schedule } from './lib/schedule';
+import { DESKTOP_QUERY, panelId, SCREENS, tabId, type ScreenId } from './lib/tabs';
 import type { ValidationResult } from './lib/validateSchedule';
 
 interface AppProps {
@@ -11,9 +17,10 @@ interface AppProps {
 
 export default function App({ schedule }: AppProps) {
   const now = useNowInSaoPaulo();
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
   return (
-    <main className="app">
+    <main className={`app ${layoutClass(schedule.ok, isDesktop)}`}>
       <h1 className="app__title">Painel de Escala</h1>
       {schedule.ok ? (
         <>
@@ -22,9 +29,7 @@ export default function App({ schedule }: AppProps) {
             {formatDateBr(schedule.schedule.period.start)} a{' '}
             {formatDateBr(schedule.schedule.period.end)}
           </p>
-          <TodayCard schedule={schedule.schedule} now={now} />
-          <WeekView schedule={schedule.schedule} now={now} />
-          <CalendarView schedule={schedule.schedule} now={now} />
+          <Screens schedule={schedule.schedule} now={now} isDesktop={isDesktop} />
         </>
       ) : (
         <p className="app__error" role="alert">
@@ -32,5 +37,58 @@ export default function App({ schedule }: AppProps) {
         </p>
       )}
     </main>
+  );
+}
+
+function layoutClass(hasScreens: boolean, isDesktop: boolean): string {
+  if (!hasScreens) return '';
+  return isDesktop ? 'app--columns' : 'app--tabs';
+}
+
+interface ScreensProps {
+  schedule: Schedule;
+  now: LocalMoment;
+  isDesktop: boolean;
+}
+
+// The phone shows one screen at a time behind tabs; the computer shows all of them in columns.
+// The element tree is the same in both, so crossing the breakpoint keeps each screen's state.
+function Screens({ schedule, now, isDesktop }: ScreensProps) {
+  const [selected, setSelected] = useState<ScreenId>('today');
+  // A new tab starts at the top, not at the scroll offset left by the previous one.
+  function selectScreen(id: ScreenId) {
+    setSelected(id);
+    window.scrollTo(0, 0);
+  }
+  const content: Record<ScreenId, ReactNode> = {
+    today: <TodayCard schedule={schedule} now={now} />,
+    week: <WeekView schedule={schedule} now={now} />,
+    calendar: <CalendarView schedule={schedule} now={now} />,
+  };
+
+  return (
+    <>
+      {isDesktop ? null : <TabBar screens={SCREENS} selected={selected} onSelect={selectScreen} />}
+      <div className="app__screens">
+        {SCREENS.map(({ id }) => (
+          <div
+            key={id}
+            className={`app__screen app__screen--${id}`}
+            {...(isDesktop
+              ? {}
+              : {
+                  role: 'tabpanel',
+                  id: panelId(id),
+                  'aria-labelledby': tabId(id),
+                  hidden: id !== selected,
+                  // Hoje has no controls, so the panel itself takes the focus after the tabs.
+                  tabIndex: id === 'today' ? 0 : undefined,
+                })}
+          >
+            {content[id]}
+          </div>
+        ))}
+      </div>
+    </>
   );
 }
