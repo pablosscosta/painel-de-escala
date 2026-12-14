@@ -1,6 +1,6 @@
 # Spec 0002: visão da semana
 
-- **Status:** aprovada
+- **Status:** implementada
 - **Item do roadmap:** 3. Visão da semana
 
 ## Objetivo
@@ -65,16 +65,16 @@ Sem API. Peças novas:
 
 ## Critérios de aceite
 
-- [ ] 7 linhas, de segunda a domingo, cada uma com dia da semana, data e rótulo em texto: "Trabalho" com horário, "Folga" ou "Fora da escala"; feriado como etiqueta em texto nos dois casos.
-- [ ] Hoje destacado com cor **e** a palavra "Hoje", com `aria-current="date"`.
-- [ ] Abre na semana de hoje; antes do período na primeira, depois na última.
-- [ ] Setas navegam entre as 4 semanas, desabilitadas nas pontas, com rótulo acessível e uso por teclado.
-- [ ] Total da semana: 44h, 33h, 44h e 33h no exemplo, batendo com `weeklyTotals`.
-- [ ] Testes unitários de `week.ts`: semana inicial (antes, dentro, virada do ano, depois), dias de trabalho, folga, feriado em folga, feriado em trabalho e dias fora do período.
-- [ ] Testes de componente: rótulos, destaque de hoje, navegação e botões desabilitados nas pontas.
-- [ ] Não muda: cartão Hoje, validação e mensagem de erro; nenhuma dependência nova.
-- [ ] Sem rolagem horizontal em 360 px.
-- [ ] lint, `format:check`, `test:coverage` e build passam.
+- [x] 7 linhas, de segunda a domingo, cada uma com dia da semana, data e rótulo em texto: "Trabalho" com horário, "Folga" ou "Fora da escala"; feriado como etiqueta em texto nos dois casos.
+- [x] Hoje destacado com cor **e** a palavra "Hoje", com `aria-current="date"`.
+- [x] Abre na semana de hoje; antes do período na primeira, depois na última.
+- [x] Setas navegam entre as 4 semanas, desabilitadas nas pontas, com rótulo acessível e uso por teclado.
+- [x] Total da semana: 44h, 33h, 44h e 33h no exemplo, batendo com `weeklyTotals`.
+- [x] Testes unitários de `week.ts`: semana inicial (antes, dentro, virada do ano, depois), dias de trabalho, folga, feriado em folga, feriado em trabalho e dias fora do período.
+- [x] Testes de componente: rótulos, destaque de hoje, navegação e botões desabilitados nas pontas.
+- [x] Não muda: cartão Hoje, validação e mensagem de erro; nenhuma dependência nova.
+- [x] Sem rolagem horizontal em 360 px.
+- [x] lint, `format:check`, `test:coverage` e build passam.
 
 ## Fora do escopo
 

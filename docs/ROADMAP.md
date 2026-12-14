@@ -14,7 +14,7 @@
   - Depois do turno, em folga ou feriado: próximo turno com data relativa ("Amanhã", "Quinta, 17/12").
   - Antes de 14/12 mostra o primeiro turno; depois de 10/01 às 20:00, "Escala encerrada".
   - Sempre no horário de Brasília, independente do fuso do aparelho.
-- [ ] **3. Visão da semana**
+- [x] **3. Visão da semana**
   - 7 dias (seg a dom) com rótulo em texto: trabalho com horário, folga ou feriado.
   - Hoje destacado; setas para navegar entre as 4 semanas.
   - Total de horas trabalhadas da semana.
