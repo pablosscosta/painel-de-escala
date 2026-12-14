@@ -6,14 +6,14 @@ Mostra a escala de trabalho: o turno do dia, a semana e o mês.
 
 ## Tom de voz
 
-Direto, calmo e acolhedor. Fala com a pessoa ("você"), diz o que importa primeiro e nunca culpa quem usa.
+Direto, calmo e objetivo. Fala com a pessoa ("você"), diz o que importa primeiro e nunca culpa quem usa.
 
-| Situação         | Exemplo                                                                |
-| ---------------- | ---------------------------------------------------------------------- |
-| Botão            | "Ver semana"                                                           |
-| Estado principal | "Trabalhando agora · até 20:00"                                        |
-| Erro             | "Não consegui carregar a escala. Tente atualizar a página."            |
-| Tela vazia       | "A escala terminou em 10/01. Quando sair a próxima, ela aparece aqui." |
+| Situação         | Exemplo                                                     |
+| ---------------- | ----------------------------------------------------------- |
+| Botão            | "Ver semana"                                                |
+| Estado principal | "Trabalhando agora · até 20:00"                             |
+| Erro             | "Não consegui carregar a escala. Tente atualizar a página." |
+| Tela vazia       | "Escala encerrada em 10/01"                                 |
 
 ## Cores
 
