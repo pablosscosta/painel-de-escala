@@ -1,0 +1,32 @@
+# Roadmap
+
+## v1: validação da visualização (uma funcionária, dados fixos)
+
+- [ ] **1. Dados da escala em JSON validado**
+  - Turnos por código, feriados e um registro por dia de 14/12/2026 a 10/01/2027.
+  - Escala real fora do git; exemplo fictício no repositório, usado nos testes.
+  - Validação: todo dia do período uma vez, todo código existe, intervalo dentro do turno.
+  - Dado inválido mostra mensagem clara, nunca tela quebrada.
+  - Testes conferem os totais semanais do exemplo.
+- [ ] **2. Destaque "agora / próximo turno"** (tela Hoje)
+  - Em turno: "Trabalhando agora · até 20:00", com barra de progresso e intervalo marcado.
+  - No intervalo (12:00–13:00): "Em intervalo · volta às 13:00".
+  - Depois do turno, em folga ou feriado: próximo turno com data relativa ("Amanhã", "Quinta, 17/12").
+  - Antes de 14/12 mostra o primeiro turno; depois de 10/01 às 20:00, "Escala encerrada".
+  - Sempre no horário de Brasília, independente do fuso do aparelho.
+- [ ] **3. Visão da semana**
+  - 7 dias (seg a dom) com rótulo em texto: trabalho com horário, folga ou feriado.
+  - Hoje destacado; setas para navegar entre as 4 semanas.
+  - Total de horas trabalhadas da semana.
+- [ ] **4. Visão do período (calendário)**
+  - Grade de 14/12 a 10/01, atravessando dezembro e janeiro.
+  - Cada dia indica trabalho, folga ou feriado com texto, não só cor.
+  - Tocar num dia mostra o detalhe: horário, intervalo, horas e feriado.
+- [ ] **5. Layout responsivo e acessível + deploy**
+  - Celular: abas Hoje, Semana e Mês. Computador: tudo na mesma tela, sem abas.
+  - Sem rolagem horizontal em 360 px; contraste AA; navegação por teclado.
+  - Publicado no GitHub Pages com `noindex`, usando a escala real do secret `ESCALA_JSON`.
+
+## Fora da v1
+
+Leitura da planilha, outros funcionários, login, visão e gestão do gestor, edição da escala, trocas de turno, notificações, PWA/offline, backend e crédito de horas por feriado.

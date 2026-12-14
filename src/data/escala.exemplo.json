@@ -1,0 +1,142 @@
+{
+  "employee": {
+    "firstName": "Ana"
+  },
+  "period": {
+    "start": "2026-12-14",
+    "end": "2027-01-10"
+  },
+  "shifts": {
+    "T1": {
+      "label": "Tarde (fechamento)",
+      "start": "10:00",
+      "end": "22:00",
+      "breakStart": "15:00",
+      "breakEnd": "16:00"
+    }
+  },
+  "holidays": [
+    {
+      "date": "2026-12-25",
+      "name": "Natal"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "Confraternização"
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-15",
+      "shift": null
+    },
+    {
+      "date": "2026-12-16",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-17",
+      "shift": null
+    },
+    {
+      "date": "2026-12-18",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-19",
+      "shift": null
+    },
+    {
+      "date": "2026-12-20",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-21",
+      "shift": null
+    },
+    {
+      "date": "2026-12-22",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-23",
+      "shift": null
+    },
+    {
+      "date": "2026-12-24",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-25",
+      "shift": null
+    },
+    {
+      "date": "2026-12-26",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-27",
+      "shift": null
+    },
+    {
+      "date": "2026-12-28",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-29",
+      "shift": null
+    },
+    {
+      "date": "2026-12-30",
+      "shift": "T1"
+    },
+    {
+      "date": "2026-12-31",
+      "shift": null
+    },
+    {
+      "date": "2027-01-01",
+      "shift": "T1"
+    },
+    {
+      "date": "2027-01-02",
+      "shift": null
+    },
+    {
+      "date": "2027-01-03",
+      "shift": "T1"
+    },
+    {
+      "date": "2027-01-04",
+      "shift": null
+    },
+    {
+      "date": "2027-01-05",
+      "shift": "T1"
+    },
+    {
+      "date": "2027-01-06",
+      "shift": null
+    },
+    {
+      "date": "2027-01-07",
+      "shift": "T1"
+    },
+    {
+      "date": "2027-01-08",
+      "shift": null
+    },
+    {
+      "date": "2027-01-09",
+      "shift": "T1"
+    },
+    {
+      "date": "2027-01-10",
+      "shift": null
+    }
+  ]
+}

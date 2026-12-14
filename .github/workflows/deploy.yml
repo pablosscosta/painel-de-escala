@@ -1,0 +1,58 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.editorconfig'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push cancels a deploy that has not started yet.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The real schedule lives only in this secret, never in the repository (docs/adr/0002).
+      # Fail instead of silently publishing the fictitious example.
+      - name: Write the real schedule
+        env:
+          ESCALA_JSON: ${{ secrets.ESCALA_JSON }}
+        run: |
+          if [ -z "$ESCALA_JSON" ]; then
+            echo "::error::Secret ESCALA_JSON não configurado."
+            exit 1
+          fi
+          printf '%s' "$ESCALA_JSON" > src/data/escala.json
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

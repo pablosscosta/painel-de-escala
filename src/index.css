@@ -1,0 +1,34 @@
+/* Brand tokens: see docs/marca.md */
+:root {
+  --color-ink: #1e2830;
+  --color-ink-soft: #55606a;
+  --color-paper: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-line: #e2ded5;
+  --color-turno: #1c6b74;
+  --color-turno-tint: #e3f0f0;
+  --color-folga: #3f7a4a;
+  --color-feriado: #a15c07;
+  --color-feriado-tint: #fbeedc;
+  --color-erro: #b3261e;
+
+  --font-sans: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --radius-card: 18px;
+  --radius-hero: 22px;
+
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-paper);
+}

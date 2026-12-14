@@ -1,0 +1,88 @@
+# Painel de Escala
+
+Seu horário de trabalho, claro: o turno de agora, a semana e o mês, sem procurar na planilha.
+
+[![CI](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml/badge.svg)](https://github.com/pablosscosta/painel-de-escala/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)](LICENSE)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+
+## Demonstração
+
+O projeto está na fundação: ainda não há deploy nem telas prontas. Para ver o estado atual, siga [Como rodar localmente](#como-rodar-localmente). Localmente, o app usa uma escala fictícia.
+
+## Funcionalidades
+
+A v1 está em desenvolvimento. Ela mostra a escala de uma funcionária, a partir de dados fixos:
+
+- **Hoje:** o turno de agora ou o próximo, com o intervalo.
+- **Semana:** os 7 dias com horário, folgas e total de horas.
+- **Mês:** calendário do período, com o detalhe de cada dia.
+
+Os critérios de aceite de cada item estão no [ROADMAP](docs/ROADMAP.md).
+
+## Tecnologias
+
+| Tecnologia                   | Por quê                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| React 19 + TypeScript strict | Componentes testáveis e tipos que pegam erro de dado cedo                                                    |
+| Vite                         | Build rápido de site estático, sem backend                                                                   |
+| CSS próprio com tokens       | 3 telas simples; a identidade visual fica explícita em `src/index.css`                                       |
+| `Intl.DateTimeFormat`        | Horário de Brasília sem biblioteca de datas ([ADR 0003](docs/adr/0003-fuso-fixo-sem-biblioteca-de-datas.md)) |
+| Vitest + Testing Library     | Testes de comportamento, com piso de 70% de cobertura                                                        |
+| ESLint + Prettier            | Lint com regras estritas de tipo e formatação automática                                                     |
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+  J[escala.json] --> V[Validação]
+  V --> L[Funções de escala e data]
+  N[Agora em America/Sao_Paulo] --> L
+  L --> T[Telas: Hoje, Semana, Mês]
+```
+
+A escala fica num JSON empacotado no build e é validada ao carregar ([ADR 0002](docs/adr/0002-escala-em-json-estatico.md)). As regras de horário ficam em funções puras que recebem o "agora" como parâmetro, o que deixa os testes fixarem qualquer momento. Não há backend: o site é estático.
+
+## Como rodar localmente
+
+Pré-requisito: Node 24 (veja `.nvmrc`). Não há variáveis de ambiente: sem o arquivo `src/data/escala.json`, o app usa a escala fictícia de `src/data/escala.exemplo.json`.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abra http://localhost:5173/painel-de-escala/.
+
+## Testes
+
+```bash
+npm run test:coverage
+```
+
+Os testes usam Vitest + Testing Library e falham abaixo de 70% de cobertura. Por enquanto cobrem a renderização da tela inicial; a lógica de escala e data entra com as funcionalidades da v1. O CI roda lint, formatação, testes com cobertura e build a cada pull request e a cada push na `main`. O deploy no GitHub Pages roda a cada push na `main` que muda código (mudanças só em documentação não publicam).
+
+## Decisões e aprendizados
+
+- **Sem backend na v1:** o objetivo é validar a visualização; dados fixos em JSON bastam e já usam o formato que a importação da planilha vai gerar ([ADR 0002](docs/adr/0002-escala-em-json-estatico.md)).
+- **Fuso fixo, não o do aparelho:** a escala segue o horário da loja; o "agora" é calculado em America/Sao_Paulo ([ADR 0003](docs/adr/0003-fuso-fixo-sem-biblioteca-de-datas.md)).
+- **Cor nunca sozinha:** a planilha original usa só cores para folga e feriado; aqui todo estado tem texto ([ADR 0005](docs/adr/0005-identidade-visual.md)).
+- **Dados reais fora do repositório:** o código é público, mas a escala real entra só no deploy, por um secret do GitHub; o repositório usa uma funcionária fictícia ([ADR 0004](docs/adr/0004-hospedagem-github-pages-e-privacidade.md)).
+
+## Próximos passos
+
+A v1 tem 5 itens: dados validados, tela Hoje, Semana, Mês e layout responsivo com deploy. Detalhes no [ROADMAP](docs/ROADMAP.md).
+
+## Licença
+
+[MIT](LICENSE).
+
+## Autor
+
+**Pablo Costa**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-pablosilva013-0A66C2)](https://www.linkedin.com/in/pablosilva013)
+[![GitHub](https://img.shields.io/badge/GitHub-pablosscosta-181717?logo=github&logoColor=white)](https://github.com/pablosscosta)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-acessar-0F766E?logo=netlify&logoColor=white)](https://portfolio-pablosscosta.netlify.app/)
