@@ -233,6 +233,90 @@ html:has(.app--tabs) {
   font-size: 0.875rem;
 }
 
+/* Who else works on the highlighted day, right under the Hoje card. Quiet on purpose: plain text
+   on Papel, so the card stays the only bold element of the screen (docs/specs/0005). */
+.colleagues,
+.colleagues__note {
+  margin: 0.75rem 0 0;
+}
+
+.colleagues__note {
+  padding: 0.75rem 0.25rem;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+}
+
+.colleagues__summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.25rem;
+  border-radius: 12px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Safari still draws its own marker without this. */
+.colleagues__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron drawn with two borders: points right when closed and down when open. */
+.colleagues__summary::before {
+  content: '';
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline: 0.25rem;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform 150ms ease;
+}
+
+.colleagues[open] > .colleagues__summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colleagues__summary::before {
+    transition: none;
+  }
+}
+
+.colleagues__list {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.colleagues__item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.colleagues__item + .colleagues__item {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Fixed-width digits keep the hours lined up as a column. */
+.colleagues__hours {
+  flex: none;
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.colleagues__name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 .week {
   padding: 1rem;
   border: 1px solid var(--color-line);

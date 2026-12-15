@@ -112,3 +112,15 @@ export function relativeDay(date: IsoDate, today: IsoDate): string {
   }
   return formatWeekdayDate(date);
 }
+
+// The same day as relativeDay, to go inside a sentence: "hoje", "amanhã", "na quarta, 16/12" or
+// "no sábado, 19/12" (sábado and domingo take "no").
+export function relativeDayInSentence(date: IsoDate, today: IsoDate): string {
+  const label = relativeDay(date, today);
+  if (date === today || date === addDays(today, 1)) {
+    return label.toLowerCase();
+  }
+  const weekday = toUtc(date).getUTCDay();
+  const preposition = weekday === 0 || weekday === 6 ? 'no' : 'na';
+  return `${preposition} ${label.toLowerCase()}`;
+}
