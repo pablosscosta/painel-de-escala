@@ -8,8 +8,8 @@ Visão futura: importar a planilha, vários funcionários, gestor que vê e gere
 
 ## Privacidade
 
-- Repositório público. A escala real e o nome da funcionária nunca entram no git: ficam em `src/data/escala.json` (ignorado) e no secret `ESCALA_JSON` (ADR 0004).
-- Tudo o que vai para o repositório usa a funcionária fictícia de `src/data/escala.exemplo.json`.
+- Repositório público. A escala real e o nome da funcionária nunca entram no git: ficam em `src/data/escala.json` (ignorado) e no secret `ESCALA_JSON` (ADR 0004). As colegas seguem o mesmo modelo: `src/data/colegas.json` (ignorado) e o secret `COLEGAS_JSON` (ADR 0006).
+- Tudo o que vai para o repositório usa a funcionária fictícia de `src/data/escala.exemplo.json` e as colegas fictícias de `src/data/colegas.exemplo.json`.
 - Nunca citar a rede ou a filial em código, docs ou telas. Só o primeiro nome aparece no site.
 - O site tem `noindex` na meta tag do `index.html`. Não remover.
 
@@ -27,13 +27,13 @@ Visão futura: importar a planilha, vários funcionários, gestor que vê e gere
 - `npm run lint` · `npm run format` · `npm run format:check`
 - `npm test` (modo watch) · `npm run test:coverage` (piso de 70%)
 - `npm run build` · `npm run preview`
-- `npm run validate:escala [arquivo]`: valida um JSON de escala com as regras do site (padrão: `src/data/escala.json`)
+- `npm run validate:escala [escala] [colegas]`: valida a escala e as colegas com as regras do site (padrão: `src/data/escala.json` e `src/data/colegas.json`)
 
 ## Arquitetura
 
-- Dados: o código importa `@escala`; o Vite resolve para `src/data/escala.json` (real) se existir, senão para `escala.exemplo.json`. Testes usam sempre o exemplo. Validados ao carregar (ADR 0002).
+- Dados: o código importa `@escala` e `@colegas`; o Vite resolve cada um para o arquivo real em `src/data/` se existir, senão para o `.exemplo.json`. Testes usam sempre os exemplos. Validados ao carregar (ADR 0002, 0006).
 - `src/lib/`: funções puras de data e escala. Recebem o "agora" como parâmetro, para os testes fixarem o momento.
-- `src/components/`: telas Hoje, Semana, Mês e detalhe do dia.
+- `src/components/`: telas Hoje (com a linha das colegas do dia), Semana, Mês e detalhe do dia.
 - Celular: abas embaixo. Desktop: tudo na mesma tela.
 
 ## Docs
@@ -44,4 +44,4 @@ Visão futura: importar a planilha, vários funcionários, gestor que vê e gere
 
 ## Deploy
 
-GitHub Pages pelo `.github/workflows/deploy.yml` (push na `main` que muda código). O workflow escreve a escala real do secret `ESCALA_JSON` antes do build e falha se ele estiver vazio ou inválido. Atualizar a escala: `npm run validate:escala`, depois `gh secret set ESCALA_JSON < src/data/escala.json` e rodar o deploy.
+GitHub Pages pelo `.github/workflows/deploy.yml` (push na `main` que muda código). O workflow escreve a escala real do secret `ESCALA_JSON` e as colegas do secret `COLEGAS_JSON` antes do build e falha se algum estiver vazio ou inválido. Atualizar: `npm run validate:escala`, depois `gh secret set ESCALA_JSON < src/data/escala.json` e/ou `gh secret set COLEGAS_JSON < src/data/colegas.json` e rodar o deploy.

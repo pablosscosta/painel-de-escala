@@ -27,6 +27,13 @@
   - Sem rolagem horizontal em 360 px; contraste AA; navegação por teclado.
   - Publicado no GitHub Pages com `noindex`, usando a escala real do secret `ESCALA_JSON`.
 
+## v2: outros funcionários
+
+- [x] **6. Colegas do turno** (tela Hoje, spec 0005)
+  - Abaixo do cartão Hoje, lista expansível com primeiro nome e horário de quem trabalha no dia do turno destacado (em andamento ou próximo).
+  - Escalas das colegas num JSON próprio, fora do git, com exemplo fictício e secret no deploy.
+  - Validação das colegas no site e no `npm run validate:escala`.
+
 ## Fora da v1
 
 Leitura da planilha, outros funcionários, login, visão e gestão do gestor, edição da escala, trocas de turno, notificações, PWA/offline, backend e crédito de horas por feriado.
