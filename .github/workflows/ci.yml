@@ -21,6 +21,6 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run test:coverage
-      # Keeps the deploy's validation script working, using the fictitious example.
-      - run: npm run validate:escala -- src/data/escala.exemplo.json
+      # Keeps the deploy's validation script working, using the fictitious examples (schedule and colleagues).
+      - run: npm run validate:escala -- src/data/escala.exemplo.json src/data/colegas.exemplo.json
       - run: npm run build
