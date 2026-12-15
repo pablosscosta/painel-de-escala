@@ -1,4 +1,5 @@
-import { addDays, datesBetween, isClockTime, isIsoDate, minutesOfDay } from './dates.ts';
+import { checkDate, checkTime, isNonEmptyString, isRecord } from './checks.ts';
+import { addDays, datesBetween, minutesOfDay } from './dates.ts';
 import type { Holiday, Schedule, ScheduleDay, Shift } from './schedule.ts';
 
 // A schedule covers about a month; the cap keeps a typo in the year from looping millions of days.
@@ -32,30 +33,6 @@ export function validateSchedule(data: unknown): ValidationResult {
   validateShiftsWithinStoreHours(schedule, errors);
   validateCoverage(schedule, errors);
   return errors.length === 0 ? { ok: true, schedule } : { ok: false, errors };
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isNonEmptyString(value: unknown): value is string {
-  return typeof value === 'string' && value.trim() !== '';
-}
-
-function checkDate(value: unknown, path: string, errors: string[]): boolean {
-  if (typeof value === 'string' && isIsoDate(value)) {
-    return true;
-  }
-  errors.push(`${path}: data inválida (${JSON.stringify(value)}); use AAAA-MM-DD.`);
-  return false;
-}
-
-function checkTime(value: unknown, path: string, errors: string[]): boolean {
-  if (typeof value === 'string' && isClockTime(value)) {
-    return true;
-  }
-  errors.push(`${path}: hora inválida (${JSON.stringify(value)}); use HH:MM de 00:00 a 23:59.`);
-  return false;
 }
 
 function validateEmployee(employee: unknown, errors: string[]): void {
