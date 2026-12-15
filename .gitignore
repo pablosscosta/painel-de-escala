@@ -24,5 +24,6 @@ dist-ssr
 *.sw?
 coverage
 
-# Real schedule: only local and in the ESCALA_JSON secret (docs/adr/0002)
+# Real data: only local and in the ESCALA_JSON and COLEGAS_JSON secrets (docs/adr/0002, 0006)
 src/data/escala.json
+src/data/colegas.json

@@ -4,3 +4,9 @@ declare module '@escala' {
   const data: unknown;
   export default data;
 }
+
+// Same for the colleagues JSON: unknown until validateColleagues checks it.
+declare module '@colegas' {
+  const data: unknown;
+  export default data;
+}
