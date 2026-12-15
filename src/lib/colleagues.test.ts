@@ -1,6 +1,6 @@
 import exampleColleagues from '@colegas';
 import example from '@escala';
-import { colleaguesOnDate, type ColleagueRoster } from './colleagues';
+import { colleaguesOffOnDate, colleaguesOnDate, type ColleagueRoster } from './colleagues';
 import { validateColleagues } from './validateColleagues';
 import { validateSchedule } from './validateSchedule';
 
@@ -49,6 +49,35 @@ describe('colleaguesOnDate', () => {
     expect(colleaguesOnDate(roster, '2026-12-14').map((c) => c.firstName)).toEqual([
       'Eduardo',
       'Érica',
+      'Fábio',
+    ]);
+  });
+});
+
+describe('colleaguesOffOnDate', () => {
+  it('lists everyone with no shift on the day, by name', () => {
+    expect(colleaguesOffOnDate(exampleRoster(), '2026-12-14')).toEqual(['Fábio']);
+    expect(colleaguesOffOnDate(exampleRoster(), '2026-12-16')).toEqual(['Elisa', 'Fábio']);
+  });
+
+  it('sorts names the Portuguese way, accents included', () => {
+    const roster: ColleagueRoster = {
+      shifts: { A: { start: '08:00', end: '16:00' } },
+      colleagues: [
+        { firstName: 'Bruno', days: {} },
+        { firstName: 'Álvaro', days: {} },
+        { firstName: 'Ana', days: {} },
+      ],
+    };
+
+    expect(colleaguesOffOnDate(roster, '2026-12-14')).toEqual(['Álvaro', 'Ana', 'Bruno']);
+  });
+
+  it('lists everyone when nobody works that day', () => {
+    expect(colleaguesOffOnDate(exampleRoster(), '2026-12-20')).toEqual([
+      'Bruno',
+      'Davi',
+      'Elisa',
       'Fábio',
     ]);
   });

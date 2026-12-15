@@ -1,4 +1,5 @@
-import { colleaguesOnDate, type ColleagueOnDate } from '../lib/colleagues';
+import type { ReactNode } from 'react';
+import { colleaguesOffOnDate, colleaguesOnDate, type ColleagueOnDate } from '../lib/colleagues';
 import { relativeDayInSentence } from '../lib/dates';
 import type { LocalMoment } from '../lib/now';
 import type { IsoDate, Schedule } from '../lib/schedule';
@@ -11,8 +12,8 @@ interface DayColleaguesProps {
   now: LocalMoment;
 }
 
-// Who else works on the day of the shift the Hoje card highlights (docs/specs/0005). Collapsed by
-// default, so the card keeps answering "what now?" first.
+// Who else works and who is off on the day of the shift the Hoje card highlights (docs/specs/0005,
+// roadmap item 7). Collapsed by default, so the card keeps answering "what now?" first.
 export default function DayColleagues({ schedule, colleagues, now }: DayColleaguesProps) {
   const date = highlightedDate(schedule, now);
   if (date === null) {
@@ -23,21 +24,53 @@ export default function DayColleagues({ schedule, colleagues, now }: DayColleagu
   }
 
   const day = relativeDayInSentence(date, now.date);
-  const list = colleaguesOnDate(colleagues.roster, date);
-  if (list.length === 0) {
-    return <p className="colleagues__note">Ninguém mais trabalha {day}.</p>;
-  }
+  const working = colleaguesOnDate(colleagues.roster, date);
+  const off = colleaguesOffOnDate(colleagues.roster, date);
 
+  return (
+    <div className="colleagues-group">
+      <PeopleLine
+        title={`Quem trabalha com você ${day}`}
+        count={working.length}
+        emptyText={`Ninguém mais trabalha ${day}.`}
+      >
+        {working.map((colleague, index) => (
+          <ColleagueItem key={`${colleague.firstName}-${String(index)}`} colleague={colleague} />
+        ))}
+      </PeopleLine>
+      <PeopleLine
+        title={`Quem está de folga ${day}`}
+        count={off.length}
+        emptyText={`Ninguém de folga ${day}.`}
+      >
+        {off.map((firstName, index) => (
+          <li key={`${firstName}-${String(index)}`} className="colleagues__item">
+            <span className="colleagues__name">{firstName}</span>
+          </li>
+        ))}
+      </PeopleLine>
+    </div>
+  );
+}
+
+interface PeopleLineProps {
+  title: string;
+  count: number;
+  emptyText: string;
+  children: ReactNode;
+}
+
+// A line that expands into a list, or plain text when there is nobody to list.
+function PeopleLine({ title, count, emptyText, children }: PeopleLineProps) {
+  if (count === 0) {
+    return <p className="colleagues__note">{emptyText}</p>;
+  }
   return (
     <details className="colleagues">
       <summary className="colleagues__summary">
-        Quem trabalha com você {day} · {peopleCount(list.length)}
+        {title} · {peopleCount(count)}
       </summary>
-      <ul className="colleagues__list">
-        {list.map((colleague, index) => (
-          <ColleagueItem key={`${colleague.firstName}-${String(index)}`} colleague={colleague} />
-        ))}
-      </ul>
+      <ul className="colleagues__list">{children}</ul>
     </details>
   );
 }

@@ -237,9 +237,11 @@ describe('App on a computer', () => {
     expect(screen.getByRole('heading', { name: /^Semana 1 de 4/ })).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Dezembro 2026 a janeiro 2027' })).toBeVisible();
 
-    // Hoje's only control is the colleagues line, under the card.
+    // Hoje's only controls are the colleagues lines, under the card.
     await userEvent.tab();
     expect(screen.getByText(/^Quem trabalha com você/)).toHaveFocus();
+    await userEvent.tab();
+    expect(screen.getByText(/^Quem está de folga/)).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Semana anterior' })).toHaveFocus();
   });

@@ -37,3 +37,12 @@ export function colleaguesOnDate(roster: ColleagueRoster, date: IsoDate): Collea
       (a, b) => a.start.localeCompare(b.start) || a.firstName.localeCompare(b.firstName, 'pt-BR'),
     );
 }
+
+// Everyone in the file with no shift on the date, by name. A date missing from days counts as a
+// day off, so the list is only as complete as the spreadsheet it came from.
+export function colleaguesOffOnDate(roster: ColleagueRoster, date: IsoDate): string[] {
+  return roster.colleagues
+    .filter(({ days }) => days[date] === undefined)
+    .map(({ firstName }) => firstName)
+    .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+}
