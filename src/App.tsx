@@ -95,8 +95,9 @@ function Screens({ schedule, colleagues, now, isDesktop }: ScreensProps) {
                   id: panelId(id),
                   'aria-labelledby': tabId(id),
                   hidden: id !== selected,
-                  // Hoje's only control is the colleagues line, which is plain text when nobody else
-                  // works or the file is invalid; the panel keeps a Tab stop so it is always reachable.
+                  // Hoje's only controls are the colleagues lines, which are plain text when there is
+                  // nobody to list or the file is invalid; the panel keeps a Tab stop so it is always
+                  // reachable.
                   tabIndex: id === 'today' ? 0 : undefined,
                 })}
           >

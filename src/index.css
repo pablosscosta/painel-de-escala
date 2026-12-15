@@ -235,9 +235,20 @@ html:has(.app--tabs) {
 
 /* Who else works on the highlighted day, right under the Hoje card. Quiet on purpose: plain text
    on Papel, so the card stays the only bold element of the screen (docs/specs/0005). */
+.colleagues-group {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
 .colleagues,
 .colleagues__note {
-  margin: 0.75rem 0 0;
+  margin: 0;
+}
+
+/* The error message stands alone, without the group around it. */
+.app__screen--today > .colleagues__note {
+  margin-top: 0.75rem;
 }
 
 .colleagues__note {

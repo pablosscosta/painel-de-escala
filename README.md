@@ -16,7 +16,7 @@ O site publicado mostra a escala real de uma pessoa, por isso o link não é div
 
 Mostra a escala de uma funcionária, a partir de dados fixos:
 
-- **Hoje:** o turno de agora ou o próximo, com o intervalo, e quem mais trabalha naquele dia (só o primeiro nome e o horário).
+- **Hoje:** o turno de agora ou o próximo, com o intervalo, quem mais trabalha naquele dia (só o primeiro nome e o horário) e quem está de folga.
 - **Semana:** os 7 dias com horário, folgas e total de horas.
 - **Mês:** calendário do período, com o detalhe de cada dia.
 - **Celular e computador:** abas Hoje, Semana e Mês no celular; tudo na mesma tela no computador. Funciona só com teclado e tem contraste AA.

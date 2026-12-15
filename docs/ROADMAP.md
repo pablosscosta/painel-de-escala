@@ -33,6 +33,11 @@
   - Abaixo do cartão Hoje, lista expansível com primeiro nome e horário de quem trabalha no dia do turno destacado (em andamento ou próximo).
   - Escalas das colegas num JSON próprio, fora do git, com exemplo fictício e secret no deploy.
   - Validação das colegas no site e no `npm run validate:escala`.
+- [x] **7. Colegas de folga** (tela Hoje)
+  - Abaixo de "Quem trabalha com você", a linha expansível "Quem está de folga {hoje | amanhã | na quarta, 16/12} · N pessoas", no mesmo dia da linha de cima.
+  - Lista só os primeiros nomes, em ordem alfabética, das colegas do `colegas.json` sem turno no dia; a funcionária não entra.
+  - Ninguém de folga: "Ninguém de folga hoje.", sem seta. Arquivo inválido: só a mensagem que já existe. Escala encerrada: nada.
+  - Sem arquivo, secret ou validação novos.
 
 ## Fora da v1
 
