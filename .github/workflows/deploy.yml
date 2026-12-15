@@ -30,18 +30,23 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The real schedule lives only in this secret, never in the repository (docs/adr/0002).
-      # Fail instead of silently publishing the fictitious example.
-      - name: Write the real schedule
+      # The real data lives only in these secrets, never in the repository (docs/adr/0002, 0006).
+      # Fail instead of silently publishing the fictitious examples.
+      - name: Write the real schedule and colleagues
         env:
           ESCALA_JSON: ${{ secrets.ESCALA_JSON }}
+          COLEGAS_JSON: ${{ secrets.COLEGAS_JSON }}
         run: |
-          if [ -z "$ESCALA_JSON" ]; then
-            echo "::error::Secret ESCALA_JSON não configurado."
-            exit 1
-          fi
-          printf '%s' "$ESCALA_JSON" > src/data/escala.json
-      # Same rules as the site: an invalid schedule stops the deploy here.
+          write_secret() {
+            if [ -z "$2" ]; then
+              echo "::error::Secret $1 não configurado."
+              exit 1
+            fi
+            printf '%s' "$2" > "$3"
+          }
+          write_secret ESCALA_JSON "$ESCALA_JSON" src/data/escala.json
+          write_secret COLEGAS_JSON "$COLEGAS_JSON" src/data/colegas.json
+      # Same rules as the site: an invalid schedule or colleagues file stops the deploy here.
       - run: npm run validate:escala
       - run: npm run build
       - uses: actions/configure-pages@v5

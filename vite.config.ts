@@ -8,6 +8,16 @@ import { defineConfig } from 'vite';
 // ESCALA_JSON secret; without it (and always in tests) the fictitious example is used.
 const realSchedule = fileURLToPath(new URL('./src/data/escala.json', import.meta.url));
 const exampleSchedule = fileURLToPath(new URL('./src/data/escala.exemplo.json', import.meta.url));
+// Same for the colleagues, from the COLEGAS_JSON secret (docs/adr/0006).
+const realColleagues = fileURLToPath(new URL('./src/data/colegas.json', import.meta.url));
+const exampleColleagues = fileURLToPath(
+  new URL('./src/data/colegas.exemplo.json', import.meta.url),
+);
+
+// Tests always use the example; dev and build use the real file when it exists.
+function dataFile(mode: string, real: string, example: string): string {
+  return mode !== 'test' && existsSync(real) ? real : example;
+}
 
 export default defineConfig(({ mode }) => ({
   // GitHub Pages serves the site under /<repository-name>/.
@@ -15,7 +25,8 @@ export default defineConfig(({ mode }) => ({
   plugins: [react()],
   resolve: {
     alias: {
-      '@escala': mode !== 'test' && existsSync(realSchedule) ? realSchedule : exampleSchedule,
+      '@escala': dataFile(mode, realSchedule, exampleSchedule),
+      '@colegas': dataFile(mode, realColleagues, exampleColleagues),
     },
   },
   test: {

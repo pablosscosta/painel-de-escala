@@ -1,7 +1,10 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import exampleColleagues from '@colegas';
 import example from '@escala';
 import App from './App';
+import { COLLEAGUES_NOT_CHECKED } from './data/loadColleagues';
+import { validateColleagues } from './lib/validateColleagues';
 import { validateSchedule } from './lib/validateSchedule';
 import { setViewportWidth } from './test/matchMedia';
 
@@ -10,22 +13,35 @@ function todayStatus() {
   return within(card).getByRole('heading', { level: 2 });
 }
 
+function exampleData() {
+  const schedule = validateSchedule(example);
+  if (!schedule.ok) {
+    throw new Error('The example schedule must be valid.');
+  }
+  return { schedule, colleagues: validateColleagues(exampleColleagues, schedule.schedule) };
+}
+
 describe('App', () => {
   it('shows the product name as the main heading', () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Painel de Escala' })).toBeInTheDocument();
   });
 
   it('shows whose schedule it is and its period', () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     expect(screen.getByText('Escala de Ana: 14/12/2026 a 10/01/2027')).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
   it('shows a friendly message instead of breaking when the schedule is invalid', () => {
-    render(<App schedule={{ ok: false, errors: ['days: falta o dia 2026-12-15.'] }} />);
+    render(
+      <App
+        schedule={{ ok: false, errors: ['days: falta o dia 2026-12-15.'] }}
+        colleagues={COLLEAGUES_NOT_CHECKED}
+      />,
+    );
 
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Não consegui carregar a escala. Tente atualizar a página.',
@@ -38,7 +54,7 @@ describe('App', () => {
     // 09:59 in Brasília, one minute before the shift.
     vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
 
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
     expect(todayStatus()).toHaveTextContent('Próximo turno');
 
     act(() => {
@@ -50,7 +66,7 @@ describe('App', () => {
   it('catches up with the clock when the page becomes visible again', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     // The tab was frozen in the background: time moved on, but no timer fired.
     vi.setSystemTime(new Date('2026-12-14T13:20:00Z'));
@@ -64,7 +80,7 @@ describe('App', () => {
   it('shows the week view below the Today card', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-14T12:59:00Z'));
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     expect(
       screen.getByRole('heading', { name: 'Semana 1 de 4 · 14/12 a 20/12' }),
@@ -72,17 +88,43 @@ describe('App', () => {
   });
 
   it('shows no week view when the schedule is invalid', () => {
-    render(<App schedule={{ ok: false, errors: ['x'] }} />);
+    render(<App schedule={{ ok: false, errors: ['x'] }} colleagues={COLLEAGUES_NOT_CHECKED} />);
 
     expect(screen.queryByRole('heading', { level: 2 })).not.toBeInTheDocument();
   });
 
   it('shows no tabs when the schedule is invalid, even on a phone', () => {
     setViewportWidth(360);
-    render(<App schedule={{ ok: false, errors: ['x'] }} />);
+    render(<App schedule={{ ok: false, errors: ['x'] }} colleagues={COLLEAGUES_NOT_CHECKED} />);
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+});
+
+describe('App and the colleagues', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    // Monday 14/12, 12:00 in Brasília: Ana is working.
+    vi.setSystemTime(new Date('2026-12-14T15:00:00Z'));
+  });
+
+  it('shows who else works today right under the Today card', () => {
+    render(<App {...exampleData()} />);
+
+    const line = screen.getByText('Quem trabalha com você hoje · 3 pessoas');
+    const card = screen.getByRole('region', { name: /^Hoje/ });
+    expect(card.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(card).not.toContainElement(line);
+  });
+
+  it('keeps the schedule working when the colleagues file is invalid', () => {
+    const { schedule } = exampleData();
+    render(<App schedule={schedule} colleagues={{ ok: false, errors: ['shifts: x'] }} />);
+
+    expect(todayStatus()).toHaveTextContent('Trabalhando agora · até 22:00');
+    expect(screen.getByText('Não consegui carregar quem trabalha com você.')).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
 
@@ -99,7 +141,7 @@ describe('App on a phone', () => {
   }
 
   it('opens on the Hoje tab, showing only the Today card', () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     expect(screen.getByRole('tab', { name: 'Hoje' })).toHaveAttribute('aria-selected', 'true');
     expect(panel('Hoje')).toContainElement(todayStatus());
@@ -108,7 +150,7 @@ describe('App on a phone', () => {
   });
 
   it('shows one screen at a time when switching tabs', async () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
     expect(panel('Semana')).toBeVisible();
@@ -122,7 +164,7 @@ describe('App on a phone', () => {
   });
 
   it('keeps the chosen week and day when leaving a tab and coming back', async () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
     await userEvent.click(screen.getByRole('button', { name: 'Próxima semana' }));
@@ -140,7 +182,7 @@ describe('App on a phone', () => {
 
   it('starts a newly chosen tab at the top of the page', async () => {
     const scrollTo = vi.spyOn(window, 'scrollTo');
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     await userEvent.click(screen.getByRole('tab', { name: 'Mês' }));
 
@@ -148,7 +190,7 @@ describe('App on a phone', () => {
   });
 
   it('puts the Hoje panel right after the tabs in the Tab order', async () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     await userEvent.tab();
     expect(screen.getByRole('tab', { name: 'Hoje' })).toHaveFocus();
@@ -157,7 +199,7 @@ describe('App on a phone', () => {
   });
 
   it('goes from the Semana tab straight to the first control of the week', async () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
     await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
 
     await userEvent.tab();
@@ -166,7 +208,7 @@ describe('App on a phone', () => {
   });
 
   it('drops the tabs and keeps the state when the screen gets wide', async () => {
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
     await userEvent.click(screen.getByRole('tab', { name: 'Semana' }));
     await userEvent.click(screen.getByRole('button', { name: 'Próxima semana' }));
 
@@ -187,7 +229,7 @@ describe('App on a computer', () => {
   it('shows Hoje, Semana and Mês together, in this Tab order, with no tabs', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
-    render(<App schedule={validateSchedule(example)} />);
+    render(<App {...exampleData()} />);
 
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     expect(screen.queryByRole('tabpanel')).not.toBeInTheDocument();
@@ -195,6 +237,9 @@ describe('App on a computer', () => {
     expect(screen.getByRole('heading', { name: /^Semana 1 de 4/ })).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Dezembro 2026 a janeiro 2027' })).toBeVisible();
 
+    // Hoje's only control is the colleagues line, under the card.
+    await userEvent.tab();
+    expect(screen.getByText(/^Quem trabalha com você/)).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Semana anterior' })).toHaveFocus();
   });

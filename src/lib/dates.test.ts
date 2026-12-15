@@ -10,6 +10,7 @@ import {
   minutesOfDay,
   mondayOf,
   relativeDay,
+  relativeDayInSentence,
   shortMonth,
 } from './dates';
 
@@ -111,5 +112,17 @@ describe('relativeDay', () => {
 
   it('crosses the new year', () => {
     expect(relativeDay('2027-01-01', '2026-12-31')).toBe('Amanhã');
+  });
+});
+
+describe('relativeDayInSentence', () => {
+  it.each([
+    ['2026-12-14', 'hoje'],
+    ['2026-12-15', 'amanhã'],
+    ['2026-12-16', 'na quarta, 16/12'],
+    ['2026-12-19', 'no sábado, 19/12'],
+    ['2026-12-20', 'no domingo, 20/12'],
+  ])('from 14/12, %s is %s', (date, label) => {
+    expect(relativeDayInSentence(date, '2026-12-14')).toBe(label);
   });
 });
