@@ -275,7 +275,8 @@ html:has(.app--tabs) {
 }
 
 /* Chevron drawn with two borders: points right when closed and down when open. */
-.colleagues__summary::before {
+.colleagues__summary::before,
+summary.week__row::before {
   content: '';
   flex: none;
   width: 0.5rem;
@@ -287,12 +288,14 @@ html:has(.app--tabs) {
   transition: transform 150ms ease;
 }
 
-.colleagues[open] > .colleagues__summary::before {
+.colleagues[open] > .colleagues__summary::before,
+.week__details[open] > .week__row::before {
   transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .colleagues__summary::before {
+  .colleagues__summary::before,
+  summary.week__row::before {
     transition: none;
   }
 }
@@ -389,14 +392,50 @@ html:has(.app--tabs) {
 }
 
 .week__day {
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+
+.week__row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.25rem 0.75rem;
   padding: 0.75rem;
-  border: 2px solid transparent;
-  border-radius: 12px;
+  /* The day is a touch target when it expands: 44 px by rule, not only by its padding. */
+  min-height: 2.75rem;
+}
+
+/* With the chevron, every row of the week leaves room for it, so the dates stay lined up. */
+.week__days--expandable .week__row {
+  position: relative;
+  padding-left: 2rem;
+}
+
+summary.week__row {
+  border-radius: 10px;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary.week__row::-webkit-details-marker {
+  display: none;
+}
+
+/* Same chevron as the colleagues lines, at the left edge so the row keeps its layout. */
+summary.week__row::before {
+  position: absolute;
+  top: 1.2rem;
+  left: 0.75rem;
+}
+
+.week__colleagues {
+  padding: 0 0.5rem 0.5rem;
+}
+
+.week__colleagues .colleagues-group {
+  margin-top: 0;
 }
 
 .week__day--work {

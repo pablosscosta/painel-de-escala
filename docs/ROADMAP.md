@@ -38,6 +38,12 @@
   - Lista só os primeiros nomes, em ordem alfabética, das colegas do `colegas.json` sem turno no dia; a funcionária não entra.
   - Ninguém de folga: "Ninguém de folga hoje.", sem seta. Arquivo inválido: só a mensagem que já existe. Escala encerrada: nada.
   - Sem arquivo, secret ou validação novos.
+- [x] **8. Colegas na Semana e no Mês** (spec 0006)
+  - Mês: o detalhe do dia mostra as mesmas duas linhas da Hoje, para qualquer dia do período.
+  - Semana (celular): cada dia vira expansível com a mesma seta, um aberto por vez; fechado, igual a antes.
+  - Na folga dela: "Quem trabalha" e "Quem também está de folga"; ela não entra na lista.
+  - Computador: só o detalhe do Mês mostra as colegas. Arquivo inválido: mensagem da Hoje no Mês, Semana sem seta.
+  - Sem modal; sem arquivo, secret ou validação novos.
 
 ## Fora da v1
 

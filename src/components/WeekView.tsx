@@ -1,16 +1,22 @@
 import { useState } from 'react';
+import { pickedDayText } from '../lib/colleagueTexts';
+import type { ColleagueRoster } from '../lib/colleagues';
 import { addDays, formatShortDate, formatWeekdayDate } from '../lib/dates';
 import { formatHours, weeklyTotals } from '../lib/hours';
 import type { LocalMoment } from '../lib/now';
 import type { Schedule } from '../lib/schedule';
 import { dayLabel, initialWeekIndex, periodWeeks, weekDays, type WeekDay } from '../lib/week';
+import ColleagueLines from './ColleagueLines';
 
 interface WeekViewProps {
   schedule: Schedule;
+  // null leaves the days as plain rows: on the computer (Mês shows the colleagues beside) and when
+  // colegas.json is invalid (docs/specs/0006).
+  roster: ColleagueRoster | null;
   now: LocalMoment;
 }
 
-export default function WeekView({ schedule, now }: WeekViewProps) {
+export default function WeekView({ schedule, roster, now }: WeekViewProps) {
   const weeks = periodWeeks(schedule);
   // Only the first render picks the week; after that it is the person's choice (spec 0002).
   const [index, setIndex] = useState(() => initialWeekIndex(weeks, now.date));
@@ -52,21 +58,55 @@ export default function WeekView({ schedule, now }: WeekViewProps) {
         </button>
       </div>
       <p className="week__total">{formatHours(worked)} trabalhadas</p>
-      <ul className="week__days">
+      <ul className={`week__days${roster ? ' week__days--expandable' : ''}`}>
         {weekDays(schedule, weekStart).map((day) => (
-          <DayRow key={day.date} day={day} isToday={day.date === now.date} />
+          <DayRow key={day.date} day={day} roster={roster} isToday={day.date === now.date} />
         ))}
       </ul>
     </section>
   );
 }
 
-function DayRow({ day, isToday }: { day: WeekDay; isToday: boolean }) {
+interface DayRowProps {
+  day: WeekDay;
+  roster: ColleagueRoster | null;
+  isToday: boolean;
+}
+
+// A day of the period expands into the colleagues lines, right under it. The shared name makes the
+// browser keep one day open at a time, without JavaScript.
+function DayRow({ day, roster, isToday }: DayRowProps) {
+  const expandable = roster !== null && day.kind !== 'outside';
   return (
     <li
       className={`week__day week__day--${day.kind}${isToday ? ' week__day--today' : ''}`}
       aria-current={isToday ? 'date' : undefined}
     >
+      {expandable ? (
+        <details name="semana-dia" className="week__details">
+          <summary className="week__row">
+            <DayRowContent day={day} isToday={isToday} />
+          </summary>
+          <div className="week__colleagues">
+            <ColleagueLines
+              roster={roster}
+              date={day.date}
+              text={pickedDayText(day.kind === 'work')}
+            />
+          </div>
+        </details>
+      ) : (
+        <div className="week__row">
+          <DayRowContent day={day} isToday={isToday} />
+        </div>
+      )}
+    </li>
+  );
+}
+
+function DayRowContent({ day, isToday }: { day: WeekDay; isToday: boolean }) {
+  return (
+    <>
       <span className="week__date">
         {isToday && <strong className="week__today">Hoje · </strong>}
         {formatWeekdayDate(day.date)}
@@ -80,6 +120,6 @@ function DayRow({ day, isToday }: { day: WeekDay; isToday: boolean }) {
           <span className="week__holiday">Feriado: {day.holiday.name}</span>
         </span>
       )}
-    </li>
+    </>
   );
 }
