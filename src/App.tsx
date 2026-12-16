@@ -76,8 +76,15 @@ function Screens({ schedule, colleagues, now, isDesktop }: ScreensProps) {
         <DayColleagues schedule={schedule} colleagues={colleagues} now={now} />
       </>
     ),
-    week: <WeekView schedule={schedule} now={now} />,
-    calendar: <CalendarView schedule={schedule} now={now} />,
+    // On the computer Mês sits beside Semana and already shows the colleagues of the picked day.
+    week: (
+      <WeekView
+        schedule={schedule}
+        roster={!isDesktop && colleagues.ok ? colleagues.roster : null}
+        now={now}
+      />
+    ),
+    calendar: <CalendarView schedule={schedule} colleagues={colleagues} now={now} />,
   };
 
   return (

@@ -5,20 +5,24 @@ import {
   initialSelectedDay,
   periodMonthsTitle,
 } from '../lib/calendar';
+import { COLLEAGUES_ERROR, pickedDayText } from '../lib/colleagueTexts';
 import { formatWeekdayDate } from '../lib/dates';
 import { formatHours, shiftWorkedMinutes } from '../lib/hours';
 import type { LocalMoment } from '../lib/now';
 import type { IsoDate, Schedule } from '../lib/schedule';
+import type { ColleaguesResult } from '../lib/validateColleagues';
 import { dayLabel, type WeekDay } from '../lib/week';
+import ColleagueLines from './ColleagueLines';
 
 interface CalendarViewProps {
   schedule: Schedule;
+  colleagues: ColleaguesResult;
   now: LocalMoment;
 }
 
 const WEEKDAY_HEADERS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
 
-export default function CalendarView({ schedule, now }: CalendarViewProps) {
+export default function CalendarView({ schedule, colleagues, now }: CalendarViewProps) {
   // Only the first render picks the day; after that it is the person's choice (spec 0003).
   const [selected, setSelected] = useState(() => initialSelectedDay(schedule, now.date));
   const days = calendarWeeks(schedule).flat();
@@ -59,7 +63,11 @@ export default function CalendarView({ schedule, now }: CalendarViewProps) {
         aria-label="Detalhe do dia"
         aria-live="polite"
       >
-        {selectedDay ? <DayDetail day={selectedDay} /> : <p>Toque num dia para ver o horário.</p>}
+        {selectedDay ? (
+          <DayDetail day={selectedDay} colleagues={colleagues} />
+        ) : (
+          <p>Toque num dia para ver o horário.</p>
+        )}
       </div>
     </section>
   );
@@ -108,7 +116,7 @@ function DayCell({ day, periodStart, isToday, isSelected, onSelect }: DayCellPro
   );
 }
 
-function DayDetail({ day }: { day: WeekDay }) {
+function DayDetail({ day, colleagues }: { day: WeekDay; colleagues: ColleaguesResult }) {
   return (
     <>
       <h3 className="calendar__detail-title">
@@ -126,6 +134,17 @@ function DayDetail({ day }: { day: WeekDay }) {
         </>
       )}
       {day.holiday && <p className="calendar__holiday">Feriado: {day.holiday.name}</p>}
+      {colleagues.ok ? (
+        // The key closes the lines again whenever another day is picked.
+        <ColleagueLines
+          key={day.date}
+          roster={colleagues.roster}
+          date={day.date}
+          text={pickedDayText(day.kind === 'work')}
+        />
+      ) : (
+        <p className="colleagues__note">{COLLEAGUES_ERROR}</p>
+      )}
     </>
   );
 }

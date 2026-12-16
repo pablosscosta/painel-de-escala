@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import exampleColleagues from '@colegas';
 import example from '@escala';
 import type { Schedule } from '../lib/schedule';
+import { validateColleagues, type ColleaguesResult } from '../lib/validateColleagues';
 import { validateSchedule } from '../lib/validateSchedule';
 import CalendarView from './CalendarView';
 
@@ -10,9 +12,12 @@ if (!result.ok) {
   throw new Error('The example schedule must be valid.');
 }
 const schedule: Schedule = result.schedule;
+const colleagues = validateColleagues(exampleColleagues, schedule);
 
-function renderOn(date: string) {
-  return render(<CalendarView schedule={schedule} now={{ date, time: '11:00' }} />);
+function renderOn(date: string, data: ColleaguesResult = colleagues) {
+  return render(
+    <CalendarView schedule={schedule} colleagues={data} now={{ date, time: '11:00' }} />,
+  );
 }
 
 function day(name: string | RegExp) {
@@ -125,7 +130,13 @@ describe('CalendarView', () => {
     const { rerender } = renderOn('2026-12-14');
     await user.click(day(/^Terça, 15\/12/));
 
-    rerender(<CalendarView schedule={schedule} now={{ date: '2026-12-16', time: '00:00' }} />);
+    rerender(
+      <CalendarView
+        schedule={schedule}
+        colleagues={colleagues}
+        now={{ date: '2026-12-16', time: '00:00' }}
+      />,
+    );
 
     expect(day(/^Terça, 15\/12/)).toHaveAttribute('aria-pressed', 'true');
     expect(day(/^Hoje · Quarta, 16\/12/)).toHaveAttribute('aria-current', 'date');
@@ -149,6 +160,7 @@ describe('CalendarView', () => {
     render(
       <CalendarView
         schedule={{ ...schedule, period, days }}
+        colleagues={{ ok: true, roster: { shifts: {}, colleagues: [] } }}
         now={{ date: '2026-12-16', time: '11:00' }}
       />,
     );
@@ -162,5 +174,62 @@ describe('CalendarView', () => {
     expect(hidden.every((cell) => cell.textContent === '')).toBe(true);
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Dezembro 2026');
     expect(day(/^Hoje · Quarta, 16\/12/)).toHaveTextContent('16 dez');
+  });
+});
+
+describe('CalendarView with the colleagues', () => {
+  it('shows who works and who is off under the detail of the picked day, collapsed', () => {
+    renderOn('2026-12-14');
+
+    const working = within(detail()).getByText('Quem trabalha com você · 3 pessoas');
+    expect(working.closest('details')).not.toHaveAttribute('open');
+    expect(within(detail()).getByText('Quem está de folga · 1 pessoa')).toBeInTheDocument();
+  });
+
+  it('uses the day-off texts on her day off and lists the colleagues on tap', async () => {
+    const user = userEvent.setup();
+    renderOn('2026-12-14');
+
+    await user.click(day(/^Terça, 15\/12/));
+    const working = within(detail()).getByText('Quem trabalha · 1 pessoa');
+    await user.click(working);
+
+    const workingLine = working.closest('details');
+    if (!workingLine) throw new Error('The working line must be a <details>.');
+    expect(within(workingLine).getByRole('listitem')).toHaveTextContent(
+      'Fábio, das 14:00 às 22:00',
+    );
+    expect(within(detail()).getByText('Quem também está de folga · 3 pessoas')).toBeInTheDocument();
+  });
+
+  it('closes the lines again when another day is picked', async () => {
+    const user = userEvent.setup();
+    renderOn('2026-12-14');
+
+    await user.click(within(detail()).getByText(/^Quem trabalha com você/));
+    await user.click(day(/^Quarta, 16\/12/));
+
+    const working = within(detail()).getByText('Quem trabalha com você · 2 pessoas');
+    expect(working.closest('details')).not.toHaveAttribute('open');
+  });
+
+  it('shows the holiday and then the colleagues on a holiday', async () => {
+    const user = userEvent.setup();
+    renderOn('2026-12-14');
+
+    await user.click(day(/^Sexta, 25\/12/));
+
+    expect(detail()).toHaveTextContent('Feriado: Natal');
+    expect(within(detail()).getByText('Quem também está de folga · 4 pessoas')).toBeInTheDocument();
+  });
+
+  it('shows the same message as Hoje when the colleagues file is invalid', () => {
+    renderOn('2026-12-14', { ok: false, errors: ['shifts: x'] });
+
+    expect(detail()).toHaveTextContent('Horário: 10:00–22:00');
+    expect(
+      within(detail()).getByText('Não consegui carregar quem trabalha com você.'),
+    ).toBeInTheDocument();
+    expect(within(detail()).queryByRole('group')).not.toBeInTheDocument();
   });
 });

@@ -123,7 +123,9 @@ describe('App and the colleagues', () => {
     render(<App schedule={schedule} colleagues={{ ok: false, errors: ['shifts: x'] }} />);
 
     expect(todayStatus()).toHaveTextContent('Trabalhando agora · até 22:00');
-    expect(screen.getByText('Não consegui carregar quem trabalha com você.')).toBeInTheDocument();
+    // Under the Hoje card and in the Mês detail; the Semana days stay plain rows.
+    expect(screen.getAllByText('Não consegui carregar quem trabalha com você.')).toHaveLength(2);
+    expect(document.querySelector('.week details')).toBeNull();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });
@@ -239,10 +241,21 @@ describe('App on a computer', () => {
 
     // Hoje's only controls are the colleagues lines, under the card.
     await userEvent.tab();
-    expect(screen.getByText(/^Quem trabalha com você/)).toHaveFocus();
+    expect(screen.getByText(/^Quem trabalha com você hoje/)).toHaveFocus();
     await userEvent.tab();
-    expect(screen.getByText(/^Quem está de folga/)).toHaveFocus();
+    expect(screen.getByText(/^Quem está de folga hoje/)).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Semana anterior' })).toHaveFocus();
+  });
+
+  it('shows the colleagues of a day only in the Mês detail, not in the Semana', () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
+    render(<App {...exampleData()} />);
+
+    const week = screen.getByRole('region', { name: /^Semana 1 de 4/ });
+    expect(within(week).queryByRole('group')).not.toBeInTheDocument();
+    const detail = screen.getByRole('region', { name: 'Detalhe do dia' });
+    expect(within(detail).getByText('Quem trabalha com você · 2 pessoas')).toBeInTheDocument();
   });
 });
