@@ -62,3 +62,5 @@ Protótipo escolhido: opção A (Cartões). Celular com abas Hoje, Semana e Mês
 - **Hoje:** cartão petróleo com "Trabalhando agora · até 20:00", barra de progresso do turno com o intervalo hachurado, e a lista dos próximos dias.
 - **Semana:** setas para trocar de semana, total de horas e uma linha por dia (dia da semana, data, "Trabalho" com horário ou "Folga").
 - **Mês:** calendário com o horário escrito nos dias de trabalho, ponto âmbar no feriado e detalhe do dia ao tocar.
+
+**Padrão de interação:** "seta para ver os colegas" igual nas três telas (`<details>` com a mesma seta, sem modal). Hoje: linhas abaixo do cartão; Semana: o próprio dia abre; Mês: linhas no detalhe abaixo da grade, porque a célula é pequena demais para abrir no lugar.
